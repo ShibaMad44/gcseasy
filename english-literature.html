@@ -68,6 +68,9 @@ blockquote{margin:0;font:italic 500 1.3rem/1.35 var(--quote);color:var(--ink);te
 @media(min-width:900px){.cpa-l{grid-template-columns:26px minmax(0,1fr) minmax(0,1.1fr);gap:0 14px;align-items:start}.cpa-l .cpa-a{grid-column:3;margin:0}}
 .cpa-walk{display:grid;gap:8px;margin:6px 0 14px}.cpa-w{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px}.cpa-w blockquote{margin:0;font-family:Georgia,serif;font-weight:600}.cpa-w .cpa-a{margin:4px 0 0;font-size:.9rem}
 .test .cpa-a{display:none}.test .show .cpa-a{display:block}.test .has,.test .cpa-w{cursor:pointer}.test .has .cpa-t{text-decoration:underline dotted var(--accent);text-underline-offset:3px}
+.bi-ai{margin:12px 0 18px}.bi-ai h3{margin:0 0 4px}.bi-ai textarea{width:100%;box-sizing:border-box;margin:8px 0;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.bi-th{font-weight:700;font-size:1.02rem}.bi-q{display:flex;flex-wrap:wrap;gap:6px}.bi-q span{background:var(--accent-soft);border-radius:6px;padding:3px 8px;font-family:Georgia,serif}
+.bi-alt{border-left:3px solid var(--line);padding-left:10px;color:var(--muted)}.bi-s{background:var(--good-soft);border-radius:8px;padding:8px 10px}.bi-src{font-size:.82rem;color:var(--muted)}.bi-idea{margin:0 0 8px}
 .cp3-ct{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:.78rem}.cp3-ct .y{color:var(--good)}.cp3-ct .n{color:var(--bad)}.cp3-four{background:var(--accent-soft);border-radius:var(--r-md);padding:10px 12px;margin:8px 0 0}.cpg-notes li{margin:0 0 6px}
 .cp3-rk{margin:6px 0 0}.cp3-asked{color:var(--accent)}
 .cp3-use{display:block;margin:0 0 3px}.cp3-how{margin:0 0 14px}
@@ -133,6 +136,7 @@ blockquote{margin:0;font:italic 500 1.3rem/1.35 var(--quote);color:var(--ink);te
   <button role="tab" id="tab-qt" aria-selected="true" data-p="qt">Quotes</button>
   <button role="tab" id="tab-bq" aria-selected="false" data-p="bq">Best quotes</button>
   <button role="tab" id="tab-qz" aria-selected="false" data-p="qz">Quote test</button>
+  <button role="tab" id="tab-bi" aria-selected="false" data-p="bi">Grade 9 ideas</button>
   <button role="tab" id="tab-cx" aria-selected="false" data-p="cx">Context</button>
   <button role="tab" id="tab-fc" aria-selected="false" data-p="fc">Cards</button>
   <button role="tab" id="tab-ex" aria-selected="false" data-p="ex">Exam</button>
@@ -167,6 +171,8 @@ blockquote{margin:0;font:italic 500 1.3rem/1.35 var(--quote);color:var(--ink);te
 <div class="chips" id="zsrc"></div>
 <div id="zbox"></div>
 </div>
+
+<div id="p-bi" hidden><div id="biwrap"></div></div>
 
 <div id="p-cx" hidden>
 <div class="chips" id="ctxjump"><button class="chip" onclick="document.getElementById('cx-aic').scrollIntoView({behavior:'smooth'})">An Inspector Calls</button><button class="chip" onclick="document.getElementById('cx-jh').scrollIntoView({behavior:'smooth'})">Jekyll and Hyde</button><button class="chip" onclick="document.getElementById('cx-cp').scrollIntoView({behavior:'smooth'})">Conflict poetry</button><button class="chip" onclick="document.getElementById('cx-cp3').scrollIntoView({behavior:'smooth'})">Pick your 3 poems</button><button class="chip" onclick="document.getElementById('cx-cpa').scrollIntoView({behavior:'smooth'})">Annotated poems</button><button class="chip" onclick="document.getElementById('cx-rj').scrollIntoView({behavior:'smooth'})">Romeo and Juliet</button></div>
@@ -872,5 +878,6 @@ znext();
 })();
 
 </script>
+<script src="shared/lit-ideas.js"></script>
 </body>
 </html>
