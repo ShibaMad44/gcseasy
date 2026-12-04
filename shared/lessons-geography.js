@@ -101,6 +101,15 @@ ${T(30,78,"A14","sm","start")}${T(116,320,"M11","sm","start")}${T(456,250,"A11",
 ${CPT.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" class="d-nb"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" class="d-nt">${p[2]}</text>`).join("")}
 ${CPT.map((p,i)=>{const c=i<6?0:1,r=i<6?i:i-6;return `<circle cx="${18+c*236}" cy="${376+r*18}" r="8" class="d-nb"/><text x="${18+c*236}" y="${380+r*18}" text-anchor="middle" class="d-nt">${p[2]}</text>${T(32+c*236,380+r*18,p[3],"sm","start")}`}).join("")}`);
 
+
+const DTM=SVG(480,280,"Demographic Transition Model",`
+<path d="M50 230 L460 230 M50 230 L50 30" class="d-ln"/>
+${[1,2,3,4,5].map(i=>`<path d="M${50+i*82} 30 L${50+i*82} 230" class="d-ln" stroke-dasharray="3 4"/>${T(50+i*82-41,250,"Stage "+i,"sm")}`).join("")}
+<path d="M55 60 C120 55 170 58 210 62 C260 80 300 150 340 185 C380 195 420 200 455 205" fill="none" stroke="#2346A0" stroke-width="4"/>
+<path d="M55 70 C100 64 120 90 150 150 C175 185 200 190 250 192 C300 192 350 190 400 186 C430 180 445 172 455 165" fill="none" stroke="#B4461B" stroke-width="4" stroke-dasharray="9 5"/>
+<path d="M55 205 C140 200 200 160 260 110 C320 80 380 72 455 76" fill="none" stroke="#2E7A34" stroke-width="3"/>
+${T(150,40,"Birth rate","sm")}${T(118,175,"Death rate","sm")}${T(380,62,"Total population","sm")}
+${T(20,130,"Rate","sm")}`);
 window.LESSONS.geography=[
 {id:"tectonic",topic:"A1",title:"Plate margins and tectonic hazards",mins:10,steps:[
  {t:"learn",h:"Why plates move",html:`<p>The Earth's crust is split into <b>tectonic plates</b>. <b>Continental</b> plates are thicker and less dense; <b>oceanic</b> plates are thinner and denser.</p><p>They move because of <b>convection currents</b> in the mantle (Higher: also <b>ridge push</b> and <b>slab pull</b>). Earthquakes and volcanoes happen along <b>plate margins</b>, like the Pacific Ring of Fire.</p>`},
@@ -228,6 +237,56 @@ window.LESSONS.geography=[
  {t:"q",h:"Your turn",q:"What is a 20-minute community?",o:["Buses every 20 minutes","All services within a 20-minute walk or cycle","A 20 mph speed limit","20-minute parking"],a:1,ex:"People drive less, so the air is cleaner and they're healthier."},
  {t:"q",h:"Your turn",q:"What is one problem with Northstowe?",o:["It increases the sprawl of Cambridge itself","More A14 traffic, and people may feel isolated","It has no houses","It is too close to London"],a:1,ex:"It reduces sprawl and protects villages, but most residents commute, and it's hard to build community in a new town."},
  {t:"mistake",h:"Common mistake",html:`<p>Only praising Eddington. For "assess" questions, add a counter-point: many houses cost about £1 million, so it doesn't meet everyone's economic needs, and it's one new development while most of Cambridge is older housing.</p>`},
- {t:"sum",h:"Summary",bullets:["Sustainable: social, economic and environmental needs, now and in the future","Eddington: district heating, swales, 20-minute community, 1,000 trees","But houses cost about £1 million","Traffic: cycling and buses, slower journeys, harder parking","Always give a counter-point and a judgement"]}]}
+ {t:"sum",h:"Summary",bullets:["Sustainable: social, economic and environmental needs, now and in the future","Eddington: district heating, swales, 20-minute community, 1,000 trees","But houses cost about £1 million","Traffic: cycling and buses, slower journeys, harder parking","Always give a counter-point and a judgement"]}]},
+{id:"devmeasure",topic:"E1",title:"Measuring development",mins:9,steps:[
+ {t:"learn",h:"What is development?",html:`<p><b>Development</b> = social and economic progress. Countries are grouped as <b>HICs</b> (high income), <b>NEEs</b> (newly emerging economies, industrialising fast) and <b>LICs</b> (low income).</p>`},
+ {t:"learn",h:"Indicators",html:`<p><b>Economic:</b> GNI per capita. <b>Social:</b> birth rate, death rate, infant mortality, life expectancy, literacy, access to safe water. <b>Composite:</b> HDI combines life expectancy, schooling and income, so it's less misleading than one indicator.</p>`},
+ {t:"diagram",h:"The Demographic Transition Model",svg:DTM,html:`<p>Stage 2: death rate falls (healthcare, clean water) while birth rate stays high, so population rises fast. Stage 3: birth rate falls (contraception, women working). Stage 5: the population ages and falls.</p>`},
+ {t:"example",h:"Worked example: a limitation",html:`<p><b>Suggest one limitation of GNI per capita.</b> It's an average (1), so it hides inequality: a few very rich people raise the figure while most people stay poor (1).</p>`},
+ {t:"q",h:"Quick check",q:"In which DTM stage is the population rising fastest?",o:["Stage 1","Stage 2","Stage 4","Stage 5"],a:1,ex:"High birth rate, falling death rate."},
+ {t:"q",h:"Your turn",q:"Which is a historical cause of uneven development?",o:["Being landlocked","Malaria","Colonialism","Exporting primary products"],a:2,ex:"Landlocked and malaria are physical; primary products are economic."},
+ {t:"mistake",h:"Common mistake",html:`<p>Listing causes without explaining them. Use a chain: cause → so… → this means… → therefore an indicator is high or low.</p>`},
+ {t:"sum",h:"Summary",bullets:["Development = social and economic progress","HDI is composite, so better than one indicator","DTM: birth and death rates change as countries develop","Causes: physical, economic, historical","Consequences: inequality, health gaps, migration"]}]},
+
+{id:"devgap",topic:"E2",title:"Closing the gap and tourism in Jamaica",mins:8,steps:[
+ {t:"learn",h:"Strategies",html:`<p>Investment by TNCs, industrial development, tourism, aid, intermediate technology, fair trade, debt relief and microfinance. Each has a benefit and a drawback.</p>`},
+ {t:"learn",h:"Jamaica",html:`<p>About <b>4.3 million visitors</b> and <b>US$4.3bn</b> in 2024; tourism is worth <b>over 30% of GDP</b> including indirect effects. But profits <b>leak</b> to foreign-owned resorts, jobs can be seasonal, and Hurricane Melissa (2025) caused damage worth over 40% of GDP.</p>`},
+ {t:"q",h:"Quick check",q:"What is intermediate technology?",o:["The latest high-tech machines","Simple tools local people can use and repair","Loans from banks","Aid from the UN"],a:1,ex:"e.g. sand dams, solar lamps."},
+ {t:"num",h:"Your turn",q:"About how many million visitors came to Jamaica in 2024?",ans:4.3,tol:.15,unit:"million",ex:"About 4.3 million."},
+ {t:"mistake",h:"Common mistake",html:`<p>Calling tourism all good. Always include leakage, seasonal jobs and vulnerability to hurricanes, then judge.</p>`},
+ {t:"sum",h:"Summary",bullets:["Eight strategies, each with a benefit and a problem","Jamaica: 4.3m visitors, US$4.3bn, 30%+ of GDP","Leakage, seasonal jobs, hurricanes","Ecotourism keeps more money local"]}]},
+
+{id:"nigeria",topic:"E3",title:"Nigeria: a newly emerging economy",mins:10,steps:[
+ {t:"learn",h:"Location and importance",html:`<p>West Africa, on the Gulf of Guinea. About <b>237 million</b> people (2025): the most in Africa. Independence from Britain in <b>1960</b>. Oil in the Niger Delta; Nollywood film industry.</p>`},
+ {t:"learn",h:"Changing economy",html:`<p>Services about <b>56%</b> of GDP, agriculture <b>28%</b>, industry <b>17%</b>. Manufacturing is growing (Dangote refinery), but crude oil is still about half to two-thirds of exports.</p>`},
+ {t:"learn",h:"TNCs: Shell",html:`<p><b>For:</b> jobs, training, taxes and royalties. <b>Against:</b> oil spills and gas flaring in the Niger Delta; profits leave the country.</p>`},
+ {t:"q",h:"Quick check",q:"Which sector is now the biggest share of Nigeria's GDP?",o:["Agriculture","Industry","Services"],a:2,ex:"About 56% in 2025."},
+ {t:"num",h:"Your turn",q:"In which year did Nigeria gain independence?",ans:1960,tol:0,unit:"",ex:"1960, from Britain."},
+ {t:"mistake",h:"Common mistake",html:`<p>Saying Nigeria's whole economy is oil. Oil dominates exports, but services are the largest part of GDP.</p>`},
+ {t:"sum",h:"Summary",bullets:["237 million people, West Africa","Services 56%, agriculture 28%, industry 17%","Oil = most exports; Dangote refinery","Shell: jobs and taxes vs spills and flaring","Quality of life improving, but poverty and inequality remain"]}]},
+
+{id:"ukeconomy",topic:"E4",title:"The changing UK economy",mins:9,steps:[
+ {t:"learn",h:"From industry to services",html:`<p><b>Deindustrialisation</b> since the 1970s (cheaper competition abroad, mechanisation) means about <b>83% of UK jobs</b> are now in services. The <b>quaternary</b> sector (research and development) is growing.</p>`},
+ {t:"learn",h:"Cambridge Science Park",html:`<p>Founded by <b>Trinity College in 1970</b>, the UK's oldest science park: about <b>170 companies</b> and <b>7,250 employees</b>. It's there because of University links, the A14, Cambridge North station and the Guided Busway.</p>`},
+ {t:"learn",h:"Transport and the north–south divide",html:`<p>A14 Cambridge to Huntingdon upgrade (about £1.5bn, 2020); Elizabeth line (2022); HS2 London to Birmingham. The south-east has higher wages and life expectancy; devolution and freeports aim to rebalance.</p>`},
+ {t:"q",h:"Quick check",q:"What does the quaternary sector do?",o:["Farming and mining","Manufacturing","Research and development","Retail"],a:2,ex:"e.g. firms on science parks."},
+ {t:"num",h:"Your turn",q:"About what % of UK jobs are in services?",ans:83,tol:2,unit:"%",ex:"About 83% (2026)."},
+ {t:"sum",h:"Summary",bullets:["Deindustrialisation → post-industrial economy","83% of jobs in services","Cambridge Science Park: 1970, 170 firms, 7,250 jobs","Transport: A14, Elizabeth line, HS2","North–south divide and how to reduce it"]}]},
+
+{id:"resources",topic:"R1",title:"Resources in the UK",mins:7,steps:[
+ {t:"learn",h:"Food",html:`<p>The UK imports about <b>40%</b> of its food. Demand for exotic and out-of-season food raises <b>food miles</b> and the carbon footprint; more people now want organic and local food. <b>Agribusiness</b> produces more but harms biodiversity.</p>`},
+ {t:"learn",h:"Water and energy",html:`<p>Water deficit in the south and east, surplus in the north and west: transfers like <b>Kielder Water</b> help. Energy: the last coal power station closed in <b>2024</b>; renewables (mainly wind) give about half of the UK's electricity; Hinkley Point C is being built.</p>`},
+ {t:"q",h:"Quick check",q:"Where in the UK is there a water deficit?",o:["North and west","South and east","Scotland only","Wales only"],a:1,ex:"More people and less rain."},
+ {t:"sum",h:"Summary",bullets:["Imports about 40% of food; food miles","Water deficit in the south-east; transfers","Coal gone (2024); renewables about half of electricity"]}]},
+
+{id:"water",topic:"R2",title:"Water: big and small schemes",mins:9,steps:[
+ {t:"learn",h:"Water insecurity",html:`<p>About <b>2.1 billion</b> people lack safely managed drinking water. Availability depends on climate, geology, pollution, over-abstraction, infrastructure and poverty. Insecurity causes disease, less food and industry, and conflict.</p>`},
+ {t:"learn",h:"Large scale: Lesotho Highlands Water Project",html:`<p>Transfers about <b>800 million m³</b> a year from Lesotho to Gauteng, South Africa (around 60% of Johannesburg's water). Royalties and hydropower for Lesotho, but thousands of people moved and farmland flooded.</p>`},
+ {t:"learn",h:"Local: Wakel River Basin",html:`<p>Rajasthan, India: under 250 mm of rain. <b>Taankas</b> store rainwater underground, <b>johads</b> recharge groundwater, <b>pats</b> share water between fields. Cheap and community-run, but small scale.</p>`},
+ {t:"q",h:"Quick check",q:"What is a johad?",o:["An underground tank","A small earth dam that recharges groundwater","An irrigation channel","A desalination plant"],a:1,ex:"It holds rainwater so it soaks in."},
+ {t:"num",h:"Your turn",q:"About what % of Johannesburg's water comes from the LHWP?",ans:60,tol:5,unit:"%",ex:"About 60%."},
+ {t:"mistake",h:"Common mistake",html:`<p>Mixing up the schemes. LHWP = large-scale transfer (dams, tunnels, royalties). Wakel = local and sustainable (taankas, johads, pats).</p>`},
+ {t:"sum",h:"Summary",bullets:["2.1 billion lack safe drinking water","LHWP: big supply and income, but displacement","Wakel: cheap, local, sustainable, small scale","Know one of each for the exam"]}]}
+
 ];
 })();

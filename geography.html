@@ -16,9 +16,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GCSE Geography Revision (AQA) · GCSEasy</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="shared/study.css">
 <link rel="stylesheet" href="shared/site.css">
+<link rel="stylesheet" href="shared/theme.css">
 <script src="shared/config.js"></script>
 <script src="shared/account.js"></script>
 <script src="shared/site.js"></script>
@@ -32,9 +33,9 @@
 .csbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
 .csbar .chips{margin:0}
 .cases{display:grid;gap:16px}
-.case{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px}
 .case header{display:grid;gap:4px}
-.cmeta{display:flex;flex-wrap:wrap;gap:6px 12px;font:700 .72rem var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.cmeta{display:flex;flex-wrap:wrap;gap:6px 12px;font:700 .72rem var(--mono);text-transform:none;letter-spacing:.07em}
 .cmeta .sec{color:var(--muted)} .cmeta .use{color:var(--accent)}
 .case h3{font:700 1.35rem var(--display);margin:0;text-wrap:balance}
 .where{color:var(--muted);font-size:.94rem;margin:0}
@@ -43,18 +44,18 @@
 .stats b{font:700 1.25rem var(--display);font-variant-numeric:tabular-nums;line-height:1.15;overflow-wrap:anywhere}
 .stats span{font-size:.8rem;color:var(--muted)}
 .blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px}
-.blk h4{font:700 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 4px}
+.blk h4{font:700 .78rem var(--mono);text-transform:none;letter-spacing:.06em;color:var(--accent);margin:0 0 4px}
 .blk ul{padding-left:18px;font-size:.95rem}
 .cnote{font-size:.86rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin:0}
 .hook{margin:0;font-weight:700;font-size:1rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.hook span{font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--hl);color:var(--hl-ink);padding:3px 7px;border-radius:4px}
+.hook span{font:700 .7rem var(--mono);text-transform:none;letter-spacing:.08em;background:var(--hl);color:var(--hl-ink);padding:3px 7px;border-radius:4px}
 .cfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .best{font:500 .82rem var(--mono);color:var(--good)}
 .hiding .nm{background:var(--ink);color:transparent;border-radius:4px;cursor:pointer;user-select:none;padding:0 3px}
 .hiding .nm.show{background:var(--hl);color:var(--hl-ink)}
 .hiding .stats .nm{display:inline-block;min-width:3ch}
-#quizbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.qlab{font:700 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 0 8px}
+#quizbox{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.qlab{font:700 .78rem var(--mono);text-transform:none;letter-spacing:.06em;color:var(--muted);margin:4px 0 8px}
 .qinfo{color:var(--muted);font-size:.9rem;margin-top:10px}
 #quizbox .dq{font:700 1.1rem var(--display);margin:6px 0 12px;text-wrap:balance}
 #quizbox textarea{margin-top:4px}
@@ -69,7 +70,7 @@
 <p class="crumbs"><a href="index.html#subjects">Subjects</a> / Humanities</p>
 <header class="top">
   <div class="tile"><small>G</small>Ge</div>
-  <div><h1>Geography</h1><p class="sub">AQA · 8035 · Paper 1 Physical · Paper 2 Human (Urban)</p></div>
+  <div><h1>Geography</h1><p class="sub">AQA · 8035 · Paper 1 Physical · Paper 2 Human</p></div>
 </header>
 <nav class="tabs" role="tablist">
   <button role="tab" id="tab-rev" aria-selected="true" data-p="rev">Revise</button>
@@ -511,7 +512,7 @@
 
 
 <h2 class="ptitle" id="paper2">Paper 2 · Challenges in the human environment</h2>
-<div class="warn"><b>Paper 2 · Section A: Urban issues and challenges · 33 marks (30 + 3 SPaG).</b> Answer every question. In the full exam, Paper 2 also has Section B (The changing economic world) and Section C (Resource management), 88 marks in 1 hour 30 minutes. Mock papers that only cover Section A give you about 35 minutes. Case studies: <b>Rio de Janeiro</b> (city in an LIC/NEE) and <b>Cambridge</b> (UK city).</div>
+<div class="warn"><b>Paper 2 · 88 marks · 1 hour 30 minutes.</b> Answer every question. <b>Section A</b> Urban issues (33 marks with SPaG): Rio de Janeiro and Cambridge. <b>Section B</b> The changing economic world (30 marks): development, closing the gap, Nigeria and the UK economy. <b>Section C</b> Resource management (25 marks): resources in the UK, then <b>one</b> of food, water or energy. This page covers <b>water</b>, the option most schools teach. Check which one your school does. Spend about 1 minute per mark.</div>
 
 <section class="topic" id="U1">
 <div class="th"><div class="tile"><small>U</small>Ut</div><h2>Urban trends</h2></div>
@@ -722,6 +723,204 @@
 <div class="plan"><b>9-mark plan: "Traffic congestion in urban areas can be successfully managed." Discuss.</b> Explain why congestion is a problem in Cambridge (50,000+ commuters, medieval roads). Then each strategy with its evidence: 38,000 fewer cars from cycling vs buses only 50% full; cars 3.8 mph slower vs slower deliveries; £5 parking vs full car parks at weekends. Judgement: partly successful.</div>
 </section>
 
+<section class="topic" id="E1">
+<div class="th"><div class="tile"><small>E</small>De</div><h2>Measuring development</h2></div>
+<p><b>Development</b> = social and economic progress. <b>Standard of living</b> = wealth and material comfort. <b>Quality of life</b> = physical and mental well-being. <b>Life satisfaction</b> = how happy people are with their lives.</p>
+<h3>Development indicators</h3>
+<div class="tbl"><table>
+<tr><th>Indicator</th><th>Type</th><th>A more developed country has…</th></tr>
+<tr><td><b>GNI per capita</b>: total income of a country's people and businesses ÷ population (US$)</td><td>Economic</td><td>High: people can afford necessities and luxuries</td></tr>
+<tr><td><b>Birth rate</b>: births per 1,000 people per year</td><td>Social</td><td>Low: contraception, women in education and work, children cost more</td></tr>
+<tr><td><b>Death rate</b>: deaths per 1,000 people per year</td><td>Social</td><td>Low (but can rise again as the population ages)</td></tr>
+<tr><td><b>Infant mortality</b>: babies dying before age 1, per 1,000 live births</td><td>Social</td><td>Low: good healthcare and clean water</td></tr>
+<tr><td><b>Life expectancy</b>: average age a person is expected to live to</td><td>Social</td><td>High</td></tr>
+<tr><td><b>Literacy rate</b>: % of adults who can read and write</td><td>Social</td><td>High: good education</td></tr>
+<tr><td><b>Access to safe water</b>: % with clean water</td><td>Social</td><td>High</td></tr>
+<tr><td><b>HDI</b> (Human Development Index): life expectancy, years of schooling and GNI per capita combined, 0 to 1</td><td>Composite</td><td>Close to 1</td></tr>
+</table></div>
+<p><b>Country types:</b> <b>HIC</b> high income country (GNI per capita roughly over $14,000), <b>LIC</b> low income country (roughly under $1,200), <b>NEE</b> newly emerging economy: industrialising fast, e.g. Nigeria, India, Brazil, China.</p>
+<p><b>Limits of indicators:</b> data can be inaccurate (many births in LICs aren't registered); GNI per capita is an average, so it hides inequality; a single indicator can mislead. <b>HDI is better</b> because it's composite, mixing social and economic measures.</p>
+<h3>The Demographic Transition Model (DTM)</h3>
+<div class="tbl"><table>
+<tr><th>Stage</th><th>Birth rate</th><th>Death rate</th><th>Population</th><th>Example</th></tr>
+<tr><td>1</td><td>High</td><td>High</td><td>Low, stable</td><td>Remote tribes</td></tr>
+<tr><td>2</td><td>High</td><td>Falling fast (better healthcare, clean water)</td><td>Rising fast</td><td>LICs, e.g. Niger, Afghanistan</td></tr>
+<tr><td>3</td><td>Falling (contraception, women working)</td><td>Low</td><td>Rising more slowly</td><td>NEEs, e.g. India, Nigeria (late 2 to 3)</td></tr>
+<tr><td>4</td><td>Low</td><td>Low</td><td>High, stable</td><td>UK, USA</td></tr>
+<tr><td>5</td><td>Very low</td><td>Low, rising (ageing)</td><td>Slowly falling</td><td>Japan, Italy</td></tr>
+</table></div>
+<p><b>Population pyramids:</b> LIC = wide base, narrow top (many children, short lives). HIC = narrow base, wide top (fewer children, ageing).</p>
+<h3>Causes of uneven development</h3>
+<ul>
+<li><b>Physical:</b> landlocked countries struggle to trade (e.g. Chad); extreme climates make farming hard; frequent natural hazards destroy buildings and money is spent rebuilding; diseases like malaria reduce the number of people able to work.</li>
+<li><b>Economic:</b> LICs export <b>primary products</b> (raw materials) worth little, while HICs export valuable manufactured goods and services; <b>debt</b> repayments leave little money for schools and hospitals; <b>corruption</b> wastes money.</li>
+<li><b>Historical:</b> <b>colonialism</b>: European empires took raw materials, built transport only for exports and left weak governments and borders that caused conflict.</li>
+</ul>
+<p><b>Explain chain:</b> cause → because… → this means that… → as a result… → therefore an indicator is high or low.</p>
+<h3>Consequences of uneven development</h3>
+<ul>
+<li><b>Wealth</b> is unequally distributed between and within countries. The <b>Gini coefficient</b> measures inequality: 0 = perfect equality, 1 = one person has everything.</li>
+<li><b>Health:</b> people in LICs have lower life expectancy and higher infant mortality.</li>
+<li><b>Migration:</b> people move to wealthier places. <b>Emigrant</b> = moves out; <b>immigrant</b> = moves in; <b>refugee</b> = forced to move; <b>economic migrant</b> = moves voluntarily for work. <b>Remittances</b> = money migrants send home.</li>
+</ul>
+<div class="plan"><b>6-mark plan: "Explain why some countries are less developed than others."</b> One physical, one economic and one historical cause, each with a chain of explanation that ends with an indicator, e.g. landlocked → less trade → less income → lower GNI per capita.</div>
+</section>
+
+<section class="topic" id="E2">
+<div class="th"><div class="tile"><small>E</small>Cg</div><h2>Reducing the development gap</h2></div>
+<p>The <b>development gap</b> = the difference in development between the richest and poorest countries.</p>
+<div class="tbl"><table>
+<tr><th>Strategy</th><th>How it helps</th><th>Problem</th></tr>
+<tr><td><b>Investment</b> (FDI): TNCs build factories and offices</td><td>Jobs, taxes, skills, infrastructure</td><td>Profits often go abroad; low wages</td></tr>
+<tr><td><b>Industrial development</b></td><td>Higher-value goods than raw materials; multiplier effect</td><td>Pollution; needs power and roads first</td></tr>
+<tr><td><b>Tourism</b></td><td>Foreign currency, jobs, money for infrastructure</td><td>Seasonal jobs, leakage of profits to foreign firms, damage to environments</td></tr>
+<tr><td><b>Aid</b>: bilateral (one government to another), multilateral (via the UN or World Bank), NGOs (charities)</td><td>Emergency help; long-term projects like wells and schools</td><td>Can be wasted by corruption; tied aid; dependency</td></tr>
+<tr><td><b>Intermediate technology</b>: simple, cheap tools local people can use and repair</td><td>Sustainable, uses local skills, e.g. sand dams, solar lamps</td><td>Small scale</td></tr>
+<tr><td><b>Fair trade</b>: producers get a fair, guaranteed price plus a premium</td><td>Better pay; premium spent on community projects</td><td>Only a small share of trade; higher shop prices</td></tr>
+<tr><td><b>Debt relief</b>: cancelling some debt (e.g. the HIPC scheme)</td><td>Money can go to health and education instead</td><td>Can encourage more borrowing; corruption</td></tr>
+<tr><td><b>Microfinance</b>: very small loans to people who can't borrow from banks (e.g. Grameen Bank, Bangladesh)</td><td>People start small businesses</td><td>Interest rates can be high</td></tr>
+</table></div>
+<h3>Case study: tourism in Jamaica</h3>
+<p>A Caribbean island (an LIC/NEE). Attractions: beaches, coral reefs, Blue Mountains, reggae culture. In 2024 it welcomed about <b>4.3 million visitors</b> who spent about <b>US$4.3 billion</b>. Including indirect effects, tourism is worth <b>over 30% of GDP</b> and supports around a third of jobs.</p>
+<ul>
+<li><b>Benefits:</b> jobs in hotels and transport; foreign currency; taxes improve roads and airports; demand for local farm produce.</li>
+<li><b>Problems:</b> many all-inclusive resorts are foreign-owned, so profits leak abroad; jobs can be low-paid and seasonal; damage to coral reefs; the island is vulnerable to hurricanes (Hurricane Melissa in 2025 caused damage worth over 40% of GDP).</li>
+<li><b>Making it sustainable:</b> ecotourism, e.g. community tours in the Blue Mountains, keeps more money local.</li>
+</ul>
+<div class="plan"><b>6-mark plan: "Assess how far tourism can reduce the development gap."</b> Jamaica: 4.3 million visitors, US$4.3bn, over 30% of GDP, jobs and taxes. Counter: leakage to foreign-owned resorts, seasonal low pay, hurricanes and reef damage. Judgement: helps, but only if more money stays in the country.</div>
+</section>
+
+<section class="topic" id="E3">
+<div class="th"><div class="tile"><small>E</small>Ng</div><h2>Nigeria: a newly emerging economy</h2></div>
+<p><b>Location:</b> West Africa, on the Gulf of Guinea. Borders Benin, Niger, Chad and Cameroon. Capital: Abuja. Largest city: Lagos.</p>
+<h3>Importance</h3>
+<ul>
+<li><b>Population</b> about <b>237 million</b> (2025): the largest in Africa and one of the largest in the world.</li>
+<li>One of <b>Africa's biggest economies</b>, and a major oil exporter.</li>
+<li><b>Regionally</b>: leading member of ECOWAS and the African Union; sends peacekeepers.</li>
+<li><b>Culturally</b>: Nollywood is one of the world's largest film industries by number of films; Afrobeats music.</li>
+</ul>
+<h3>Context</h3>
+<ul>
+<li><b>Political:</b> British colony until independence in <b>1960</b>; civil war 1967–70; military rule until 1999, now a democracy. Conflict in the north-east (Boko Haram) discourages investment.</li>
+<li><b>Social:</b> over 250 ethnic groups; Muslim north and Christian south.</li>
+<li><b>Environmental:</b> rainforest in the south, savanna and semi-desert in the north. The <b>Niger Delta</b> holds the oil.</li>
+</ul>
+<h3>Changing industrial structure</h3>
+<p>In 2025 services made up about <b>56%</b> of GDP, agriculture about <b>28%</b> and industry about <b>17%</b>. Manufacturing is growing: e.g. the <b>Dangote refinery</b> near Lagos (Africa's largest), food processing and cement. This creates a <b>multiplier effect</b>: jobs → spending → more jobs and tax.</p>
+<p><b>Oil</b> is still the biggest export: crude oil was about <b>half to two-thirds of exports</b> in 2025, so the economy suffers when oil prices fall.</p>
+<h3>TNCs: Shell</h3>
+<div class="tbl"><table>
+<tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Jobs and training; taxes and royalties for the government; investment in roads and local projects</td><td>Oil spills in the Niger Delta pollute farmland and fishing waters; gas flaring; profits leave Nigeria; oil theft and conflict</td></tr>
+</table></div>
+<p><b>Unilever</b> also makes goods in Nigeria, employing local people and buying local raw materials.</p>
+<h3>Trade, aid and the environment</h3>
+<ul>
+<li><b>Trade:</b> Europe is the biggest market for Nigeria's exports; India is a major buyer of its crude oil. Imports include machinery, vehicles and food.</li>
+<li><b>Aid:</b> e.g. mosquito nets against malaria; the UK and USA fund health and education. But corruption means some aid is lost.</li>
+<li><b>Environmental impacts:</b> oil spills, deforestation, air pollution and waste in fast-growing Lagos.</li>
+</ul>
+<h3>Effects on quality of life</h3>
+<p>Life expectancy has risen to about <b>55 years</b> and more people have electricity and phones, but many still live in poverty, especially in the north, and wealth is unequal.</p>
+<div class="plan"><b>9-mark plan: "To what extent has economic development improved quality of life in an LIC or NEE?"</b> For: jobs from industry and services, rising life expectancy, more electricity and phones, Dangote refinery and Nollywood. Against: poverty in the north, oil spills in the Niger Delta, inequality, conflict, reliance on oil. Judgement.</div>
+</section>
+
+<section class="topic" id="E4">
+<div class="th"><div class="tile"><small>E</small>Uk</div><h2>The changing UK economy</h2></div>
+<h3>Causes of change</h3>
+<ul>
+<li><b>Deindustrialisation:</b> coal mining, steel and shipbuilding declined from the 1970s because of cheaper competition abroad, mechanisation and old factories.</li>
+<li><b>Globalisation:</b> manufacturing moved to countries with lower wages; the UK focused on finance and services.</li>
+<li><b>Government policy:</b> privatisation in the 1980s; now support for science and technology.</li>
+</ul>
+<h3>A post-industrial economy</h3>
+<p>Services are now about <b>83% of UK jobs</b> (2026): finance, retail, IT, research. Growth areas include the <b>quaternary</b> sector (research and development) and information technology.</p>
+<h3>Case study: Cambridge Science Park</h3>
+<ul>
+<li>Founded by <b>Trinity College in 1970</b>: the <b>oldest science park in the UK</b>, on the northern edge of Cambridge.</li>
+<li>About <b>170 companies</b> and <b>7,250 employees</b> on 152 acres, in biotech, software and engineering.</li>
+<li><b>Why there?</b> Links with the University (research and graduates), good transport (A14, Cambridge North station, Guided Busway), attractive environment.</li>
+<li>A <b>£3 billion</b> expansion plan aims to triple its capacity and create over 20,000 jobs over 30 years.</li>
+</ul>
+<h3>Rural change</h3>
+<ul>
+<li><b>Population growth</b> near cities, e.g. villages around Cambridge and new towns like Northstowe: commuters raise house prices, but bring money to local shops.</li>
+<li><b>Population decline</b> in remote areas, e.g. the Outer Hebrides: young people leave, services close.</li>
+</ul>
+<h3>Transport improvements</h3>
+<ul>
+<li><b>Roads:</b> the <b>A14 Cambridge to Huntingdon</b> upgrade (about £1.5 billion, finished 2020) reduced congestion.</li>
+<li><b>Rail:</b> the Elizabeth line opened in 2022; HS2 London to Birmingham is being built (the northern leg was cancelled in 2023).</li>
+<li><b>Ports and airports:</b> London Gateway port; the government backs a third runway at Heathrow.</li>
+</ul>
+<h3>The north–south divide</h3>
+<p>Wages, house prices and life expectancy are generally higher in the south-east. Strategies: <b>devolution</b> (elected mayors, e.g. Greater Manchester), investment in transport, <b>freeports</b> and enterprise zones.</p>
+<h3>The UK in the wider world</h3>
+<p>Trade links (the EU is the largest trading partner even after Brexit in 2020); the Commonwealth; culture (music, film, sport); transport (Channel Tunnel, Heathrow hub); undersea internet cables.</p>
+<div class="plan"><b>6-mark plan: "Explain how the UK economy has changed."</b> Deindustrialisation (causes) → post-industrial (83% services) → quaternary growth with an example (Cambridge Science Park: 1970, 170 companies, 7,250 jobs, University links).</div>
+</section>
+
+<section class="topic" id="R1">
+<div class="th"><div class="tile"><small>R</small>Uk</div><h2>Resources in the UK</h2></div>
+<p><b>Food, water and energy</b> are essential for development. Demand rises as population and wealth grow. Unequal supply leads to insecurity.</p>
+<h3>Food</h3>
+<ul>
+<li>The UK produces about <b>60%</b> of the food it eats (by value) and <b>imports about 40%</b>.</li>
+<li>Demand for <b>exotic</b> and <b>seasonal</b> foods all year means more imports, more <b>food miles</b> and a bigger <b>carbon footprint</b>.</li>
+<li>Growing demand for <b>organic</b> and <b>locally sourced</b> food (farm shops, farmers' markets).</li>
+<li><b>Agribusiness:</b> farming as big business: large fields, machinery and chemicals. More food, but less biodiversity and fewer jobs.</li>
+</ul>
+<h3>Water</h3>
+<ul>
+<li><b>Water deficit</b> in the south and east (more people, less rain) and <b>surplus</b> in the north and west (fewer people, more rain). Parts of the south-east are seriously water stressed.</li>
+<li><b>Water transfer</b> schemes move water from surplus to deficit areas, e.g. Kielder Water in Northumberland. Costly and can affect wildlife.</li>
+<li><b>Water quality</b>: pollution from farm fertilisers and sewage is managed by laws, treatment works and campaigns.</li>
+</ul>
+<h3>Energy</h3>
+<ul>
+<li>The <b>energy mix</b> has changed: the UK's last coal power station, <b>Ratcliffe-on-Soar</b>, closed in <b>2024</b>. Renewables (mainly wind) now produce about half of the UK's electricity.</li>
+<li><b>North Sea oil and gas</b> are running down, so the UK imports more.</li>
+<li><b>Nuclear:</b> Hinkley Point C is under construction.</li>
+<li><b>Fracking</b> for shale gas is not allowed in England because of earthquake and pollution worries.</li>
+<li>Issues: renewables can be unreliable (no wind, no power) and wind farms are opposed for visual pollution; nuclear is expensive and creates radioactive waste.</li>
+</ul>
+</section>
+
+<section class="topic" id="R2">
+<div class="th"><div class="tile"><small>R</small>Wa</div><h2>Water (resource option)</h2></div>
+<p><b>Water surplus</b> = more water than people need. <b>Water deficit</b> = demand is more than supply. <b>Water stress</b> = less than 1,000 m³ per person per year. <b>Water security</b> = reliable access to enough safe water.</p>
+<p>Globally, about <b>2.1 billion</b> people still lack safely managed drinking water (WHO and UNICEF, 2025).</p>
+<h3>Why water use is rising</h3>
+<ul><li><b>Economic development:</b> more water for industry, energy and irrigated farming.</li><li><b>Rising population:</b> more people to supply.</li></ul>
+<h3>What affects water availability</h3>
+<ul><li><b>Climate</b> (low rainfall, high evaporation); <b>geology</b> (rocks that store groundwater); <b>pollution</b>; <b>over-abstraction</b> (taking more than is replaced); <b>infrastructure</b> (pipes and treatment); <b>poverty</b> (can't afford wells or bills).</li></ul>
+<h3>Impacts of water insecurity</h3>
+<ul><li>Water-borne diseases (cholera, typhoid); less food grown; less industrial output; <b>conflict</b> over shared rivers.</li></ul>
+<h3>Increasing supply</h3>
+<p><b>Diverting and storing water</b> (dams, reservoirs), <b>water transfers</b> and <b>desalination</b> (removing salt from seawater: expensive and energy-hungry).</p>
+<h3>Large-scale scheme: Lesotho Highlands Water Project</h3>
+<ul>
+<li>Transfers water from the mountains of <b>Lesotho</b> to <b>Gauteng</b> in South Africa (Johannesburg, Pretoria). Treaty signed in <b>1986</b>.</li>
+<li><b>Katse Dam</b> (water deliveries began <b>1998</b>) and <b>Mohale Dam</b> (2002); <b>Polihali Dam</b> and a 38 km tunnel are being built for phase II.</li>
+<li>About <b>800 million m³</b> of water a year, around 60% of Johannesburg's water.</li>
+<li><b>Benefits:</b> South Africa pays Lesotho royalties (a big share of its income); hydroelectric power makes Lesotho almost self-sufficient in electricity; jobs and new roads.</li>
+<li><b>Problems:</b> thousands of people moved from their land (about 20,000 affected by Katse alone); farmland and grazing flooded; corruption scandals; less water downstream.</li>
+</ul>
+<h3>Moving towards sustainability</h3>
+<p><b>Water conservation</b> (low-flush toilets, smart meters), <b>groundwater management</b>, <b>recycling</b> and <b>grey water</b> (reusing washing water for toilets and gardens).</p>
+<h3>Local scheme: Wakel River Basin, India</h3>
+<ul>
+<li>In <b>Rajasthan</b>, north-west India, near the Thar Desert: under <b>250 mm</b> of rain a year and summer temperatures over 50 °C. Over-abstraction had dried up wells.</li>
+<li>Funded by USAID's Global Water for Sustainability programme (<b>2007–2014</b>), run with local communities.</li>
+<li><b>Taankas</b>: underground tanks (about 3 m wide, 3–4 m deep) that store rainwater collected from roofs, out of the sun so it doesn't evaporate.</li>
+<li><b>Johads</b>: small earth dams that hold rainwater so it soaks in and recharges groundwater.</li>
+<li><b>Pats</b>: channels that take water to fields, shared on a rota.</li>
+<li><b>Why it works:</b> cheap, built and maintained by locals, uses local materials. <b>Limits:</b> small scale, depends on the monsoon.</li>
+</ul>
+<div class="plan"><b>6-mark plan: "To what extent can water supply be increased sustainably?"</b> Large-scale LHWP: lots of water and money, but people displaced. Local Wakel scheme: taankas, johads, pats; cheap and community-run but small. Judgement: local schemes are more sustainable; large schemes supply more people.</div>
+</section>
+
 </div>
 
 <!-- CASE STUDIES -->
@@ -872,7 +1071,7 @@
 <footer class="sitefoot"><div class="in"><span class="brand">GCS<mark>Easy</mark></span><nav aria-label="Footer"><a href="index.html#subjects">Subjects</a><a href="tools.html">Study tools</a><a href="resources.html">Resources</a><a href="index.html#papers">Past papers</a><a href="privacy.html">Privacy</a></nav><p>Free GCSE revision. Questions are original and written in the style of the real exams. Not affiliated with any exam board. Your progress stays in your browser unless you make a free account to sync it.</p></div></footer>
 <script src="shared/lessons.js"></script><script src="shared/lessons-geography.js"></script><script src="shared/study.js"></script>
 <script>
-const TOPICS={A1:"Tectonic",A2:"Weather",A3:"Climate",B1:"Ecosystems",B2:"Rainforests",B3:"Deserts",C1:"Coasts",C2:"Rivers",U1:"Urban trends",U2:"Rio",U3:"Cambridge",U4:"Sustainability"};
+const TOPICS={A1:"Tectonic",A2:"Weather",A3:"Climate",B1:"Ecosystems",B2:"Rainforests",B3:"Deserts",C1:"Coasts",C2:"Rivers",U1:"Urban trends",U2:"Rio",U3:"Cambridge",U4:"Sustainability",E1:"Development",E2:"Closing the gap",E3:"Nigeria",E4:"UK economy",R1:"UK resources",R2:"Water"};
 const CARDS=[
 ["A1","Define natural hazard","An extreme natural event that could harm people or damage property"],
 ["A1","Hazard vs disaster","A hazard could cause harm; a disaster is one that has happened and caused harm"],
@@ -1026,7 +1225,66 @@ const CARDS=[
 ["U4","Congestion strategy evidence","Cycling: 38,000 fewer cars a day, but busway buses only 50% full"],
 ["U4","Making car journeys longer: evidence","20 mph and one-way roads; cars 3.8 mph slower, but deliveries slower too"],
 ["U4","Making parking difficult: evidence","About £5 an hour at the Grand Arcade; residents-only parking (Courtney Way); car parks still full at weekends"],
-["U4","Northstowe pros and cons","Less sprawl, protects villages, more busway users vs more A14 traffic, flood risk, isolation"]
+["U4","Northstowe pros and cons","Less sprawl, protects villages, more busway users vs more A14 traffic, flood risk, isolation"],
+["E1","Define development","Social and economic progress"],
+["E1","Standard of living vs quality of life","Standard of living = wealth and material comfort; quality of life = physical and mental well-being"],
+["E1","GNI per capita","Total income of a country's people and businesses divided by its population (US$)"],
+["E1","Infant mortality","Babies dying before age 1, per 1,000 live births"],
+["E1","What is HDI?","A composite index (0 to 1) of life expectancy, years of schooling and GNI per capita"],
+["E1","Why is HDI better than one indicator?","It's composite: social and economic measures together, so less misleading"],
+["E1","Two limits of development indicators","Data can be inaccurate (unregistered births); GNI per capita is an average that hides inequality"],
+["E1","DTM stage 2","High birth rate, falling death rate → population rising fast (LICs)"],
+["E1","DTM stage 5","Very low birth rate, rising death rate (ageing) → population falling (Japan)"],
+["E1","Physical cause of uneven development","e.g. landlocked → hard to trade; hazards; disease such as malaria"],
+["E1","Economic cause of uneven development","Exporting low-value primary products; debt; corruption"],
+["E1","Historical cause of uneven development","Colonialism: raw materials taken, weak governments and borders left behind"],
+["E1","Gini coefficient","Measures inequality: 0 = perfectly equal, 1 = totally unequal"],
+["E1","Remittance","Money migrants send back to the place they came from"],
+["E1","Refugee vs economic migrant","Refugee = forced to move; economic migrant = moves voluntarily for work"],
+["E2","Development gap","The difference in development between the richest and poorest countries"],
+["E2","Intermediate technology","Simple, cheap tools local people can use and repair, e.g. sand dams"],
+["E2","Fair trade","Producers get a fair, guaranteed price plus a premium for community projects"],
+["E2","Microfinance","Very small loans to people banks won't lend to, e.g. Grameen Bank"],
+["E2","Bilateral vs multilateral aid","Bilateral = government to government; multilateral = through organisations like the UN or World Bank"],
+["E2","Jamaica tourism figures","About 4.3 million visitors and US$4.3 billion in 2024; over 30% of GDP including indirect effects"],
+["E2","Jamaica tourism problems","Leakage to foreign-owned resorts, seasonal low pay, reef damage, hurricanes (Melissa 2025)"],
+["E3","Where is Nigeria?","West Africa, on the Gulf of Guinea; capital Abuja, largest city Lagos"],
+["E3","Nigeria's population (2025)","About 237 million: the most in Africa"],
+["E3","When did Nigeria gain independence?","1960, from Britain"],
+["E3","Nigeria's GDP by sector (2025)","Services about 56%, agriculture about 28%, industry about 17%"],
+["E3","Nigeria's biggest export","Crude oil: about half to two-thirds of exports in 2025"],
+["E3","Dangote refinery","Africa's largest oil refinery, near Lagos: manufacturing growth and jobs"],
+["E3","Shell in Nigeria: advantages","Jobs, training, taxes and royalties, local investment"],
+["E3","Shell in Nigeria: disadvantages","Oil spills and gas flaring in the Niger Delta; profits leave the country"],
+["E3","Nollywood","Nigeria's film industry, one of the world's largest by number of films"],
+["E3","Nigeria life expectancy","About 55 years and rising"],
+["E4","Deindustrialisation","Decline of manufacturing industry, e.g. coal, steel and shipbuilding from the 1970s"],
+["E4","Share of UK jobs in services","About 83% (2026)"],
+["E4","Quaternary sector","Research and development, e.g. science parks"],
+["E4","Cambridge Science Park facts","Founded by Trinity College in 1970; UK's oldest; about 170 companies and 7,250 employees"],
+["E4","Why is the Science Park in Cambridge?","University links (research, graduates), transport (A14, Cambridge North, busway), pleasant environment"],
+["E4","A14 Cambridge to Huntingdon upgrade","About £1.5 billion, finished 2020, reduced congestion"],
+["E4","North–south divide","Higher wages, house prices and life expectancy in the south-east"],
+["E4","Strategies for the north–south divide","Devolution (elected mayors), transport investment, freeports and enterprise zones"],
+["R1","How much of its food does the UK import?","About 40% (it produces about 60% by value)"],
+["R1","Food miles","The distance food travels from where it's grown to where it's eaten"],
+["R1","Agribusiness","Farming run as a big business: large fields, machinery and chemicals"],
+["R1","UK water deficit area","The south and east: more people, less rain"],
+["R1","Water transfer example","Kielder Water, Northumberland"],
+["R1","When did the UK's last coal power station close?","2024 (Ratcliffe-on-Soar)"],
+["R1","UK renewable electricity","About half, mainly wind"],
+["R2","Water stress","Less than 1,000 m³ of water per person per year"],
+["R2","People without safely managed drinking water","About 2.1 billion (WHO and UNICEF, 2025)"],
+["R2","Factors affecting water availability","Climate, geology, pollution, over-abstraction, infrastructure, poverty"],
+["R2","Impacts of water insecurity","Disease, less food, less industry, conflict"],
+["R2","Lesotho Highlands Water Project","Transfers water from Lesotho to Gauteng, South Africa: Katse (1998), Mohale (2002), Polihali being built"],
+["R2","LHWP benefits","Royalties for Lesotho, hydroelectric power, jobs, roads"],
+["R2","LHWP problems","Thousands displaced, farmland flooded, corruption, less water downstream"],
+["R2","Wakel River Basin: where?","Rajasthan, north-west India: under 250 mm of rain a year"],
+["R2","Taankas","Underground tanks storing rainwater from roofs, out of the sun"],
+["R2","Johads","Small earth dams that hold rainwater so it recharges groundwater"],
+["R2","Pats","Irrigation channels that carry water to fields, shared on a rota"],
+["R2","Grey water","Used water from sinks and showers reused for toilets and gardens"]
 ];
 
 /* figures */
@@ -1441,7 +1699,66 @@ const CASES=[
   ["n","Roughly how much does parking cost per hour at the Grand Arcade at weekends (£)?",5,0,"£","About £5, yet car parks are still full at weekends."],
   ["m","Which road has residents-only parking?",["Courtney Way","Milton Road","Histon Road","Hills Road"],0,"Courtney Way."],
   ["m","Why was Northstowe built?",["For tourists","To reduce sprawl and house commuters","To replace Cambridge","For a new airport"],1,"It's a commuter settlement."],
-  ["w","Assess the success of strategies to reduce traffic congestion in a UK city you have studied.",6,["Why a problem: 50,000+ commuters, medieval roads","Cycling: 38,000 cars off the road vs busway buses only 50% full","Slower journeys: 3.8 mph slower vs slower deliveries","Parking: £5/hr, Courtney Way vs car parks still full","Judgement"],"Congestion is a big problem in Cambridge because over 50,000 people commute in and the centre has narrow, medieval roads. The council encourages cycling and public transport with Park & Ride, bus lanes on Histon Road and cycle paths on Milton Road. This has been successful, as cycling takes 38,000 cars off the roads each day, although Guided Busway buses are usually only 50% full. Car journeys are made longer with 20 mph limits and one-way roads, so cars average 3.8 mph slower, but this also slows deliveries, so businesses could lose profit. Parking is made difficult, at about £5 an hour at the Grand Arcade, but car parks are still full at weekends. Overall, the strategies have been partly successful, but congestion remains because the city keeps growing."]]}
+  ["w","Assess the success of strategies to reduce traffic congestion in a UK city you have studied.",6,["Why a problem: 50,000+ commuters, medieval roads","Cycling: 38,000 cars off the road vs busway buses only 50% full","Slower journeys: 3.8 mph slower vs slower deliveries","Parking: £5/hr, Courtney Way vs car parks still full","Judgement"],"Congestion is a big problem in Cambridge because over 50,000 people commute in and the centre has narrow, medieval roads. The council encourages cycling and public transport with Park & Ride, bus lanes on Histon Road and cycle paths on Milton Road. This has been successful, as cycling takes 38,000 cars off the roads each day, although Guided Busway buses are usually only 50% full. Car journeys are made longer with 20 mph limits and one-way roads, so cars average 3.8 mph slower, but this also slows deliveries, so businesses could lose profit. Parking is made difficult, at about £5 an hour at the Grand Arcade, but car parks are still full at weekends. Overall, the strategies have been partly successful, but congestion remains because the city keeps growing."]]},
+{id:"jamaica",name:"Tourism in Jamaica",sec:"E",t:"E2",use:"Tourism as a strategy to reduce the development gap",
+ where:"A Caribbean island south of Cuba: beaches, coral reefs, the Blue Mountains and reggae culture.",
+ stats:[["4.3 million","visitors in 2024"],["US$4.3bn","tourism earnings in 2024"],["30%+","of GDP, including indirect effects"],["40%+","of GDP: damage from Hurricane Melissa (2025)"]],
+ blocks:[["Benefits",["Jobs in hotels, transport and tours: around a third of jobs including indirect ones","Foreign currency and taxes pay for roads and airports","Demand for local farm produce and crafts"]],
+  ["Problems",["Many all-inclusive resorts are foreign-owned, so profits leak abroad","Jobs can be seasonal and low-paid","Coral reefs and beaches damaged","Vulnerable to hurricanes: Melissa (2025) caused damage worth over 40% of GDP"]],
+  ["Making it more sustainable",["Ecotourism and community tours in the Blue Mountains keep money local"]]],
+ hook:"4.3 million visitors bring US$4.3bn and 30%+ of GDP, but profits leak to foreign resorts and one hurricane can wipe out years of gains.",
+ quiz:[["n","About how many million visitors came to Jamaica in 2024?",4.3,.15,"million","About 4.3 million."],
+  ["n","Including indirect effects, tourism is worth over what % of Jamaica's GDP?",30,2,"%","Over 30%."],
+  ["m","Why does some tourist money not help Jamaica?",["Visitors pay in cash","Profits from foreign-owned resorts leave the country","Tourists stay too long","Hotels pay too much tax"],1,"This is called leakage."],
+  ["m","Which hurricane caused damage worth over 40% of Jamaica's GDP in 2025?",["Katrina","Melissa","Maria","Haiyan"],1,"Hurricane Melissa, October 2025."]]},
+{id:"nigeria",name:"Nigeria",sec:"E",t:"E3",use:"NEE: rapid economic development and its effects",
+ where:"West Africa, on the Gulf of Guinea. Capital Abuja; largest city Lagos. Oil in the Niger Delta.",
+ stats:[["237m","people (2025): most in Africa"],["1960","independence from Britain"],["56%","of GDP from services (2025)"],["~55","life expectancy (years)"]],
+ blocks:[["Importance",["Largest population in Africa and one of Africa's biggest economies","Leading member of ECOWAS and the African Union","Nollywood: one of the world's largest film industries by number of films"]],
+  ["Changing industrial structure",["Services about 56%, agriculture about 28%, industry about 17% of GDP","Manufacturing growth: Dangote refinery (Africa's largest), food processing, cement","Crude oil still about half to two-thirds of exports, so the economy depends on oil prices"]],
+  ["TNCs",["Shell: jobs, training, taxes and royalties","But oil spills and gas flaring in the Niger Delta, and profits leave Nigeria","Unilever makes household goods locally, buying local raw materials"]],
+  ["Effects of development",["Life expectancy rising; more electricity and phones","But poverty, especially in the north; inequality; conflict (Boko Haram)","Environment: oil spills, deforestation, waste and air pollution in Lagos"]]],
+ hook:"Africa's most populous country: 237 million people, growing industry and Nollywood, but still oil-dependent, unequal and polluted in the Niger Delta.",
+ quiz:[["m","Where is Nigeria?",["East Africa","West Africa, on the Gulf of Guinea","Southern Africa","North Africa"],1,"West Africa."],
+  ["n","About how many million people lived in Nigeria in 2025?",237,8,"million","About 237 million."],
+  ["n","In which year did Nigeria gain independence from Britain?",1960,0,"","1960."],
+  ["m","Which sector makes up the biggest share of Nigeria's GDP?",["Agriculture","Industry","Services","Mining"],2,"Services: about 56% in 2025."],
+  ["m","Which is a disadvantage of Shell in Nigeria?",["Jobs and training","Taxes and royalties","Oil spills in the Niger Delta","New roads"],2,"Plus gas flaring and profits leaving the country."],
+  ["m","What is the Dangote refinery?",["A dam","Africa's largest oil refinery","A film studio","A port"],1,"An example of manufacturing growth near Lagos."]]},
+{id:"sciencepark",name:"Cambridge Science Park",sec:"E",t:"E4",use:"Post-industrial UK economy: science and business parks",
+ where:"The northern edge of Cambridge, by the A14 and Cambridge North station.",
+ stats:[["1970","founded by Trinity College"],["170","companies"],["7,250","employees"],["£3bn","expansion plan"]],
+ blocks:[["What it is",["The oldest science park in the UK","Biotech, software, engineering and research firms on about 152 acres"]],
+  ["Why it's there",["Links with the University of Cambridge: research and skilled graduates","Transport: A14, Cambridge North station, Guided Busway","Pleasant environment that attracts workers"]],
+  ["Future",["A £3 billion plan to triple capacity and create over 20,000 jobs over 30 years","But more traffic and housing pressure in Cambridge"]]],
+ hook:"Trinity College, 1970: the UK's first science park, now 170 companies and 7,250 jobs, thanks to the University and the A14.",
+ quiz:[["n","In which year was Cambridge Science Park founded?",1970,0,"","1970, by Trinity College."],
+  ["n","About how many companies are on the Science Park?",170,10,"companies","About 170."],
+  ["n","About how many people work there?",7250,250,"people","About 7,250."],
+  ["m","Which is a reason it's located in Cambridge?",["Cheap land in the city centre","Links with the University","A port","Coal mines nearby"],1,"Research and skilled graduates."]]},
+{id:"lhwp",name:"Lesotho Highlands Water Project",sec:"R",t:"R2",use:"Large-scale water transfer scheme",
+ where:"Transfers water from the mountains of Lesotho to Gauteng province in South Africa (Johannesburg and Pretoria).",
+ stats:[["1986","treaty signed"],["1998","Katse Dam water deliveries began"],["800m m³","of water a year"],["~60%","of Johannesburg's water"]],
+ blocks:[["What was built",["Katse Dam (deliveries from 1998) and Mohale Dam (2002)","Polihali Dam and a 38 km tunnel are being built for phase II"]],
+  ["Benefits",["Royalties from South Africa: a big share of Lesotho's income","Hydroelectric power makes Lesotho almost self-sufficient in electricity","Jobs and new roads"]],
+  ["Problems",["Thousands of people moved: about 20,000 affected by Katse alone","Farmland and grazing land flooded","Corruption scandals during construction","Less water flows downstream"]]],
+ hook:"Lesotho sells its mountain water to Johannesburg: big royalties and hydropower, but thousands lost their land.",
+ quiz:[["m","Which two places does the LHWP link?",["Lesotho and Gauteng, South Africa","Kenya and Ethiopia","Egypt and Sudan","India and Pakistan"],0,"Lesotho to Gauteng."],
+  ["n","In which year did Katse Dam start delivering water?",1998,0,"","1998."],
+  ["n","About what % of Johannesburg's water comes from the project?",60,5,"%","About 60%."],
+  ["m","Which is a problem caused by the project?",["Royalties","Hydroelectric power","People moved from their land","New roads"],2,"About 20,000 people affected by Katse alone."]]},
+{id:"wakel",name:"Wakel River Basin, India",sec:"R",t:"R2",use:"Local sustainable water scheme",
+ where:"Rajasthan, north-west India, on the edge of the Thar Desert.",
+ stats:[["<250 mm","rain a year"],["50 °C+","summer temperatures"],["2007–2014","USAID-funded programme"],["3–4 m","depth of a taanka"]],
+ blocks:[["The problem",["Very low rainfall and high evaporation","Over-abstraction from wells had lowered the water table"]],
+  ["The solutions",["Taankas: underground tanks store rainwater from roofs, out of the sun","Johads: small earth dams that recharge groundwater","Pats: channels carrying water to fields, shared on a rota"]],
+  ["Why it's sustainable",["Cheap and uses local materials","Built and maintained by local communities","Limits: small scale and depends on the monsoon"]]],
+ hook:"Taankas store it, johads soak it in, pats share it out: cheap, local water security in one of India's driest places.",
+ quiz:[["m","Where is the Wakel River Basin?",["Kerala, India","Rajasthan, India","Bangladesh","Nepal"],1,"Rajasthan, north-west India."],
+  ["n","Rainfall is less than how many mm a year?",250,0,"mm","Under 250 mm."],
+  ["m","What is a taanka?",["An irrigation channel","An underground rainwater tank","An earth dam","A water pump"],1,"About 3 m wide and 3–4 m deep."],
+  ["m","What does a johad do?",["Stores water in a tank","Holds rainwater so it recharges groundwater","Carries water to fields","Removes salt"],1,"A small earth dam."],
+  ["m","What are pats?",["Rainwater tanks","Channels carrying water to fields","Dams","Wells"],1,"Shared on a rota."]]}
 ];
 
 const MOCK2=[
@@ -1455,19 +1772,34 @@ const MOCK2=[
  {id:"P2.7",t:"U3",k:"w",mk:3,q:"Explain how migration has affected the character of a UK city you have studied.",ms:["National: about 60% of students from the UK → student housing (Yugo House, Abodus) / research companies","International: pre-Brexit 63% Europe → post-Brexit 55% Asia","Mill Road: Central Mosque, Bedouin, Seoul Plaza → more culturally diverse"],model:"Over 14,000 (about 60%) of Cambridge University's students come from the UK, so more student accommodation has been built, such as Yugo House and Abodus, and more research companies have opened. International migration has changed too: before Brexit most new migrants (63%) came from Europe, but now most (55%) come from Asia. Many have settled around Mill Road, which now has the Cambridge Central Mosque, Bedouin and Seoul Plaza, so the area is much more culturally diverse.",hint:"Who migrates, and what changed because of them."},
  {id:"P2.8",t:"U3",k:"L",mk:9,q:"'Urban change has created more challenges than opportunities in a UK city.' Do you agree? Use a city you have studied. (9 marks + 3 SPaG)",levels:["Level 3 (7–9): detailed, balanced, accurate case study facts, clear justified judgement","Level 2 (4–6): clear points on both opportunities and challenges with some detail","Level 1 (1–3): basic, one-sided, little detail"],ms:["Judgement in the first sentence","Opportunities: Guided Busway (50,000+ commuters), AstraZeneca, Cambridge South Station, Chesterton Sixth Form, 1,000 trees, Leisure Park","Challenges: inequality, Abbey 34% vs Newnham 64% with 5+ GCSEs; life expectancy 84 vs 90","Waste 400,000 t, 50% to landfill at Waterbeach; sprawl at Trumpington Meadows (farmland, flood risk)","Congestion on medieval roads","Conclusion repeats and justifies the judgement"],model:"I disagree: urban change in Cambridge has created more opportunities than challenges, although the opportunities aren't shared equally. The Guided Busway lets over 50,000 people commute in every day, so businesses such as AstraZeneca have the workers they need, and new infrastructure like Cambridge South Station creates construction jobs, continuing the multiplier effect. New schools such as Chesterton Sixth Form improve education, the derelict Cattle Market became the Leisure Park, and 1,000 trees in Eddington clean the air. However, there are challenges. Only 34% of Abbey residents have 5+ GCSEs, compared with 64% in Newnham, and life expectancy is 84 rather than 90, so inequality remains. The city produces 400,000 tonnes of waste a year, half to landfill at Waterbeach, and sprawl onto fields at Trumpington Meadows increases traffic and flood risk. Overall, the opportunities are greater, but the council must make sure they reach areas like Abbey.",hint:"Judgement, two for, one against, conclusion."},
  {id:"P2.9",t:"U4",k:"w",mk:1,q:"Give one strategy used to reduce traffic congestion in a UK city.",ms:["e.g. Park & Ride / expensive parking (about £5 an hour at the Grand Arcade) / bus lanes / 20 mph / cycle lanes"],model:"Park & Ride sites let people leave their cars outside the city.",hint:"Name and example."}
-]}
+]},
+{n:"02",t:"E1",title:"Section B: The changing economic world",intro:"Answer all questions. 30 marks · about 30 minutes.",parts:[
+ {id:"P2.10",t:"E1",k:"m",mk:1,q:"Which indicator combines life expectancy, education and income? Tick one box.",o:["GNI per capita","HDI","Infant mortality","Birth rate"],a:1,ex:"The Human Development Index.",hint:"It's a composite index."},
+ {id:"P2.11",t:"E1",k:"w",mk:2,q:"Suggest one limitation of using GNI per capita to measure development.",ms:["It's an average, so hides inequality","Doesn't measure quality of life / data may be inaccurate"],model:"GNI per capita is an average, so it hides inequality: a few very rich people can raise the figure even if most people are poor.",hint:"Point + why."},
+ {id:"P2.12",t:"E1",k:"w",mk:2,q:"Describe the changes in birth and death rate in stage 2 of the Demographic Transition Model.",ms:["Birth rate stays high","Death rate falls quickly (better healthcare / clean water), so population rises"],model:"In stage 2 the birth rate stays high but the death rate falls quickly because of better healthcare and clean water, so the population grows rapidly.",hint:"Both rates."},
+ {id:"P2.13",t:"E1",k:"L",mk:6,q:"Explain the causes of uneven development.",levels:["Level 3 (5–6): physical, economic and historical causes, each developed with chains of explanation","Level 2 (3–4): clear explanation of at least two causes","Level 1 (1–2): basic list"],ms:["Physical: landlocked → less trade; hazards; disease (malaria) → fewer workers","Economic: primary products are low value; debt repayments; corruption","Historical: colonialism took resources, left weak government"],model:"Physical factors matter: a landlocked country such as Chad finds it harder and more expensive to trade, so it earns less and has a lower GNI per capita. Diseases like malaria mean fewer people are fit to work. Economically, many LICs export primary products such as cocoa, which are worth little compared with manufactured goods, so they earn little from trade and may fall into debt; repayments then leave little money for schools and hospitals. Historically, colonialism meant European powers took raw materials and left weak governments and infrastructure built only for exports, which still holds development back today.",hint:"Physical, economic, historical: explain each one."},
+ {id:"P2.14",t:"E2",k:"L",mk:6,q:"Using an example, assess how far tourism can reduce the development gap.",levels:["Level 3 (5–6): detailed, balanced, accurate case study, clear judgement","Level 2 (3–4): some balance and detail","Level 1 (1–2): basic"],ms:["Jamaica: 4.3 million visitors, US$4.3bn (2024), 30%+ of GDP","Jobs, taxes, infrastructure, demand for local produce","Leakage to foreign-owned resorts; seasonal low pay; reef damage","Hurricanes: Melissa 2025, damage over 40% of GDP","Judgement"],model:"Tourism can reduce the development gap to some extent. In Jamaica, about 4.3 million visitors in 2024 spent around US$4.3 billion, and tourism is worth over 30% of GDP including indirect effects. This creates jobs and tax revenue for roads and airports, and demand for local food helps farmers. However, many all-inclusive resorts are foreign-owned, so profits leak abroad, and many jobs are seasonal and low-paid. Tourism also depends on the environment and is vulnerable: Hurricane Melissa in 2025 caused damage worth over 40% of GDP. Overall, tourism helps, but it only narrows the gap if more of the money stays in the country.",hint:"Evidence for, evidence against, judgement."},
+ {id:"P2.15",t:"E3",k:"w",mk:4,q:"Explain how a transnational corporation (TNC) can bring both advantages and disadvantages to an LIC or NEE.",ms:["Advantage: jobs and training / taxes and royalties (Shell in Nigeria)","Advantage: investment in infrastructure","Disadvantage: oil spills and gas flaring in the Niger Delta","Disadvantage: profits leave the country"],model:"Shell brings advantages to Nigeria: it employs and trains local people and pays taxes and royalties that the government can spend on services. However, oil spills and gas flaring in the Niger Delta pollute farmland and fishing waters, and much of the profit leaves Nigeria.",hint:"One developed advantage, one developed disadvantage, named TNC."},
+ {id:"P2.16",t:"E4",k:"L",mk:9,q:"'The UK is now a post-industrial economy.' Use evidence to discuss this statement. (9 marks)",levels:["Level 3 (7–9): detailed evidence, examples and a justified conclusion","Level 2 (4–6): clear explanation with some evidence","Level 1 (1–3): basic"],ms:["Deindustrialisation: coal, steel, shipbuilding declined (competition, mechanisation)","About 83% of jobs now in services","Quaternary growth: Cambridge Science Park (1970, 170 companies, 7,250 jobs)","Some manufacturing remains (cars, pharmaceuticals, aerospace)","Conclusion"],model:"I largely agree. Since the 1970s, coal mining, steel and shipbuilding have declined because of cheaper competition abroad and mechanisation, and today about 83% of UK jobs are in services. The quaternary sector has grown: Cambridge Science Park, founded by Trinity College in 1970, now has about 170 companies and 7,250 employees, thanks to links with the University and good transport such as the A14. However, the UK still has important high-tech manufacturing, such as cars, aerospace and pharmaceuticals, so industry hasn't disappeared. Overall, the UK is mainly post-industrial, with manufacturing now a smaller, high-value part of the economy.",hint:"Evidence for, a counter, conclusion."}]},
+{n:"03",t:"R1",title:"Section C: The challenge of resource management (water)",intro:"Answer all the resource questions and the water option. 25 marks · about 25 minutes.",parts:[
+ {id:"P2.17",t:"R1",k:"m",mk:1,q:"About how much of its food does the UK import? Tick one box.",o:["10%","25%","40%","75%"],a:2,ex:"The UK produces about 60% of its food by value.",hint:"More than a third."},
+ {id:"P2.18",t:"R1",k:"w",mk:2,q:"Explain why some parts of the UK have a water deficit.",ms:["South and east have more people / higher demand","Less rainfall there"],model:"The south and east of the UK have a water deficit because more people live there, so demand is high, but rainfall is lower than in the north and west.",hint:"Demand and supply."},
+ {id:"P2.19",t:"R1",k:"w",mk:4,q:"Explain how the UK's energy mix has changed.",ms:["Less coal: last coal power station closed 2024 (Ratcliffe-on-Soar)","Renewables now about half of electricity, mainly wind","North Sea oil and gas declining → more imports","Nuclear (Hinkley Point C) being built"],model:"The UK has moved away from coal: its last coal power station, Ratcliffe-on-Soar, closed in 2024, to cut carbon emissions. Renewables, mainly wind, now make about half of the UK's electricity. North Sea oil and gas are running down, so more gas is imported, and new nuclear power is being built at Hinkley Point C.",hint:"Two changes, each explained."},
+ {id:"P2.20",t:"R2",k:"w",mk:4,q:"Explain the factors affecting the availability of water.",ms:["Climate: low rainfall / high evaporation","Geology: rocks that store groundwater","Pollution / over-abstraction","Poverty / limited infrastructure"],model:"Climate is important: areas with low rainfall and high temperatures, like Rajasthan, lose water to evaporation. Over-abstraction, where people take water faster than it's replaced, lowers the water table and dries up wells. Pollution makes some water unsafe, and in poor areas there is limited infrastructure, so people can't access what water there is.",hint:"Two factors, each developed."},
+ {id:"P2.21",t:"R2",k:"L",mk:6,q:"Using an example, explain how a large-scale water transfer scheme has advantages and disadvantages.",levels:["Level 3 (5–6): detailed, balanced, accurate case study","Level 2 (3–4): clear points with some detail","Level 1 (1–2): basic"],ms:["LHWP: Lesotho to Gauteng; Katse 1998, Mohale 2002, Polihali being built","800 million m³ a year, about 60% of Johannesburg's water","Royalties, hydroelectric power, jobs and roads","Thousands displaced (about 20,000 affected by Katse), farmland flooded, corruption"],model:"The Lesotho Highlands Water Project transfers about 800 million m³ of water a year from Lesotho to Gauteng in South Africa, around 60% of Johannesburg's water. Lesotho receives royalties, which are a large share of its income, and hydroelectric power makes it almost self-sufficient in electricity. However, the Katse and Mohale dams flooded farmland and grazing land, and about 20,000 people were affected by Katse alone. There were also corruption scandals during construction, and less water flows downstream.",hint:"Advantages and disadvantages, with facts."},
+ {id:"P2.22",t:"R2",k:"L",mk:6,q:"To what extent can a local scheme increase sustainable water supplies?",levels:["Level 3 (5–6): detailed, accurate example and justified judgement","Level 2 (3–4): some detail and evaluation","Level 1 (1–2): basic"],ms:["Wakel River Basin, Rajasthan: under 250 mm rain","Taankas, johads, pats","Cheap, community-run, local materials","Limits: small scale, depends on monsoon","Judgement"],model:"Local schemes can increase water supply sustainably to a large extent for small communities. In the Wakel River Basin in Rajasthan, which gets under 250 mm of rain a year, taankas store rainwater underground, johads recharge groundwater and pats share water between fields. These are cheap, use local materials and are maintained by local people, so they last. However, they work on a small scale and still depend on the monsoon, so they can't supply large cities. Overall, they are very sustainable but need to be combined with larger schemes for big populations.",hint:"Example, evaluation, judgement."}]}
 ];
-Study.init({id:"geography",key:"geo-v1",topics:TOPICS,groups:[["Paper 1 · Physical",["A1","A2","A3","B1","B2","B3","C1","C2"]],["Paper 2 · Human",["U1","U2","U3","U4"]]],cards:CARDS,figs:FIGS,drill:DRILL,sets:[
+Study.init({id:"geography",key:"geo-v1",topics:TOPICS,groups:[["Paper 1 · Physical",["A1","A2","A3","B1","B2","B3","C1","C2"]],["Paper 2 · Urban",["U1","U2","U3","U4"]],["Paper 2 · Economic world",["E1","E2","E3","E4"]],["Paper 2 · Resources",["R1","R2"]]],cards:CARDS,figs:FIGS,drill:DRILL,sets:[
  {id:"mock",name:"Paper 1 practice",blurb:"Questions 1–4 in the style of Paper 1: Section A, Section B, then Coasts and Rivers from Section C. The 9-markers are where the big marks are.",qs:MOCK},
- {id:"mock2",name:"Paper 2 practice",blurb:"Section A of Paper 2: urban trends, Rio de Janeiro and Cambridge. 33 marks (with SPaG) in about 35 minutes.",qs:MOCK2},
+ {id:"mock2",name:"Paper 2 practice",blurb:"All three sections of Paper 2: urban issues (Rio and Cambridge), the changing economic world (development, Jamaica, Nigeria, the UK economy) and resources with the water option.",qs:MOCK2},
  {id:"unseen",name:"Unseen contexts",blurb:"New places, graphs and data you won't have seen. Use the skills (TEA, PEEL) and link them to what you know.",qs:UNSEEN}
 ]});
 /* ---- Case studies tab: cards, hide-the-numbers recall, and the pick-a-case-study quiz ---- */
 (function(){
 const $=id=>document.getElementById(id);
-const SEC={A:"Paper 1 · Hazards",B:"Paper 1 · Living World",C:"Paper 1 · Coasts & Rivers",U:"Paper 2 · Urban"};
-const SECN={A:"Section A · Natural hazards",B:"Section B · Living world",C:"Section C · Coasts & rivers",U:"Section A · Urban issues"};
-const PAPERS=[["Paper 1 · Physical",["A","B","C"]],["Paper 2 · Human",["U"]]];
+const SEC={A:"Paper 1 · Hazards",B:"Paper 1 · Living World",C:"Paper 1 · Coasts & Rivers",U:"Paper 2 · Urban",E:"Paper 2 · Economic world",R:"Paper 2 · Resources"};
+const SECN={A:"Section A · Natural hazards",B:"Section B · Living world",C:"Section C · Coasts & rivers",U:"Section A · Urban issues",E:"Section B · Changing economic world",R:"Section C · Resource management"};
+const PAPERS=[["Paper 1 · Physical",["A","B","C"]],["Paper 2 · Human",["U","E","R"]]];
 const KEY="geo-cs-v1";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
 st.best=st.best||{};const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const NUM=/((?:[$£~+#]|about )?\d[\d,.]*(?:\s\d{3})*(?:\s?(?:%|km²|km|mm|m|MW|bn|mn|million|billion|ha|t|°C|th|rd|nd|st)\b)?\+?)/g;
