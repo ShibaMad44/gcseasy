@@ -487,11 +487,17 @@ function tidy(){
     d.classList.add("deepx");const det=document.createElement("details");det.className="deepd";
     det.innerHTML=`<summary><span>${h.innerHTML}<small>Extra detail for the top grades</small></span></summary>`;
     h.remove();const din=document.createElement("div");din.className="din";while(d.firstChild)din.appendChild(d.firstChild);det.appendChild(din);d.appendChild(det)});
+  document.querySelectorAll("section.topic .tbody>ul>li:not(.def)").forEach(li=>{const f=li.firstChild;let b=f&&f.nodeType===1?f:(f&&f.nodeType===3&&!f.textContent.trim()?f.nextSibling:null);
+    if(!b||b.nodeType!==1||b.tagName!=="B")return;const nx=b.nextSibling;if(!nx||nx.nodeType!==3||!/^\s*[:=]/.test(nx.textContent))return;if(b.textContent.length>45)return;
+    nx.textContent=nx.textContent.replace(/^\s*[:=]\s*/,"");const dt=document.createElement("span");dt.className="dt";dt.appendChild(b.cloneNode(true).firstChild?document.createTextNode(b.textContent):b);b.remove();
+    const dd=document.createElement("span");dd.className="dd";while(li.firstChild)dd.appendChild(li.firstChild);li.append(dt,dd);li.classList.add("def")});
   document.querySelectorAll("section.topic").forEach(sec=>{const body=sec.querySelector(":scope>.tbody");if(!body||body.querySelector(":scope>.tout"))return;
     const hs=[...body.querySelectorAll(":scope>h3")];if(hs.length<3)return;
     const nav=document.createElement("div");nav.className="tout";nav.innerHTML="<b>In this topic</b>";
     hs.forEach(h=>{const b=document.createElement("button");b.type="button";b.textContent=h.textContent.replace(/\s*\(.*?\)\s*$/,"");b.onclick=()=>h.scrollIntoView({behavior:"smooth",block:"start"});nav.appendChild(b)});
-    const first=body.querySelector(":scope>.lsbtn");(first?first:hs[0]).before(nav);if(first)first.after(nav)});
+    hs[0].before(nav)});
+  document.querySelectorAll("section.topic>.tbody").forEach(body=>{const ls=[...body.querySelectorAll(":scope>.lsbtn")];if(ls.length<2||body.querySelector(":scope>.lsg"))return;
+    const g=document.createElement("div");g.className="lsg";g.innerHTML=`<p>Step-by-step lessons</p>`;ls[0].before(g);ls.forEach(b=>{b.innerHTML=b.innerHTML.replace("Step-by-step lesson: ","");g.appendChild(b)})});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(tidy,0));else setTimeout(tidy,0);
 })();
