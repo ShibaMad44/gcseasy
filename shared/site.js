@@ -479,3 +479,19 @@ async function shareText(text,url,title){const full=url?`${text} ${url}`:text;
   try{await navigator.clipboard.writeText(full);return "copied"}catch(e){return "failed"}}
 window.GCSEasy={shareText,revDays,QG,reminders,badgeList,checkBadges,topicStats,topicResult,mastery,weakTopics,todayCounts,topicName,ev,installHelp,install,standalone,isIOS,authH,SUBJECTS,CATS,progress,report,AQA,PAPERS,getLog,setLog,getRun,nameOf,fmt,getGoal,setGoal,elapsed,todayMs,aiClient,parseJSON,API,drawQuota,aiLimitMsg,me,saveMe,lbCall,lbSync,myStats,addXP,xpStats};
 })();
+
+/* Readability: fold "in depth" blocks and add a mini contents list to long topics */
+(function(){
+function tidy(){
+  document.querySelectorAll("section.topic .deep:not(.deepx)").forEach(d=>{const h=d.querySelector(":scope>h3");if(!h)return;
+    d.classList.add("deepx");const det=document.createElement("details");det.className="deepd";
+    det.innerHTML=`<summary><span>${h.innerHTML}<small>Extra detail for the top grades</small></span></summary>`;
+    h.remove();const din=document.createElement("div");din.className="din";while(d.firstChild)din.appendChild(d.firstChild);det.appendChild(din);d.appendChild(det)});
+  document.querySelectorAll("section.topic").forEach(sec=>{const body=sec.querySelector(":scope>.tbody");if(!body||body.querySelector(":scope>.tout"))return;
+    const hs=[...body.querySelectorAll(":scope>h3")];if(hs.length<3)return;
+    const nav=document.createElement("div");nav.className="tout";nav.innerHTML="<b>In this topic</b>";
+    hs.forEach(h=>{const b=document.createElement("button");b.type="button";b.textContent=h.textContent.replace(/\s*\(.*?\)\s*$/,"");b.onclick=()=>h.scrollIntoView({behavior:"smooth",block:"start"});nav.appendChild(b)});
+    const first=body.querySelector(":scope>.lsbtn");(first?first:hs[0]).before(nav);if(first)first.after(nav)});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(tidy,0));else setTimeout(tidy,0);
+})();
