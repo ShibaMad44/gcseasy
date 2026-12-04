@@ -76,6 +76,7 @@
 document.querySelectorAll(".papersw a").forEach(a=>a.classList.toggle("on",a.dataset.paper===LPAPER));</script>
 <nav class="tabs" role="tablist">
   <button role="tab" id="tab-gd" aria-selected="true" data-p="gd">Paper guide</button>
+  <button role="tab" id="tab-st" aria-selected="false" data-p="st">Structures</button>
   <button role="tab" id="tab-wr" aria-selected="false" data-p="wr">Writing (Q5)</button>
   <button role="tab" id="tab-ec" aria-selected="false" data-p="ec">Cards and quiz</button>
   <button role="tab" id="tab-tk" aria-selected="false" data-p="tk">Toolkit</button>
@@ -86,6 +87,7 @@ document.querySelectorAll(".papersw a").forEach(a=>a.classList.toggle("on",a.dat
 <div id="guide"></div>
 
 </div>
+<div id="p-st" data-kind="lang" hidden></div>
 <div id="p-wr" hidden>
 <h2 style="margin-top:6px" id="practice">Question 5 writing practice</h2>
 <p class="lede">Get a task, write your answer here (or on paper and type it up), then mark it. Aim for 450–650 words in 45 minutes.</p>
@@ -216,6 +218,7 @@ window.EL_CARDS=[
 })();
 </script>
 <script src="shared/guide.js"></script>
+<script src="shared/structures.js"></script>
 <script>
 const P1={title:"Paper 1: Explorations in Creative Reading and Writing",sub:"One fiction extract (Section A), then your own creative writing (Section B). 80 marks.",total:"1 hr 45",split:[["Section A","1 hr"],["Section B","45 min"]],
 qs:[

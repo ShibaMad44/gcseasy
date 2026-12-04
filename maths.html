@@ -83,6 +83,12 @@ tr.mpon td{background:var(--accent-soft);font-weight:700}
 .mwtip{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:.9rem;max-width:min(92vw,460px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media (min-width:641px){.mwtip{bottom:28px}}
 .b.gc{display:none!important}
+.mgbox{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 14px}
+.mgbox h3{margin:0 0 4px;font-size:1.05rem}.mgbox>p{margin:0 0 10px;font-size:.93rem;color:var(--muted)}
+.mglinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.mglinks a{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;text-decoration:none}
+.mglinks a:hover{border-color:var(--ink)}.mglinks b{color:var(--accent)}.mglinks span{font-size:.84rem;color:var(--muted)}
+.mw.cm{font-weight:700}
 </style>
 </head>
 <body>
@@ -111,6 +117,19 @@ document.querySelectorAll(".papersw a").forEach(a=>a.classList.toggle("on",a.dat
 <p style="margin-bottom:10px">Every topic on the Higher GCSE. Rate each one <b>red</b> (don't get it), <b>orange</b> (getting there) or <b>green</b> (confident). Tap a <b>MW</b> clip to watch that MathsWatch video (you'll need your school login), or <b>Practise</b> for questions that change every time.</p>
 <div class="key"><span><span class="b nc">✱ Non-calc</span> good to practise without a calculator</span></div>
 <div class="pnote" id="mpnote"></div>
+<div class="mgbox">
+<h3>Exam questions from Maths Genie and Corbettmaths</h3>
+<p>Every topic has a <b>Corbett</b> link: tap it for that topic's video, practice questions, textbook exercise and answers. For past-paper questions sorted by topic and grade, use the Maths Genie question bank (pick the topic there).</p>
+<div class="mglinks">
+<a href="https://mathsgenie.co.uk/gcse/maths/edexcel/questions" target="_blank" rel="noopener"><b>Maths Genie question bank</b><span>Edexcel exam questions by topic, grades 1 to 9, with answers</span></a>
+<a href="https://mathsgenie.co.uk/gcse/maths/edexcel/predicted-papers" target="_blank" rel="noopener"><b>Maths Genie predicted papers</b><span>Full mock papers in the Edexcel style</span></a>
+<a href="https://mathsgenie.co.uk/gcse/maths/edexcel/45-min-tests" target="_blank" rel="noopener"><b>Maths Genie 45-minute tests</b><span>Short timed tests for a single sitting</span></a>
+<a href="https://mathsgenie.co.uk/gcse/maths/edexcel/papers" target="_blank" rel="noopener"><b>Maths Genie past papers</b><span>Edexcel papers with mark schemes</span></a>
+<a href="https://corbettmaths.com/contents/" target="_blank" rel="noopener"><b>Corbettmaths contents</b><span>Videos, worksheets and practice questions for every topic</span></a>
+<a href="https://corbettmaths.com/5-a-day/gcse/" target="_blank" rel="noopener"><b>Corbettmaths 5-a-day</b><span>Five mixed questions every day: do the Higher+ set</span></a>
+</div>
+<details class="rc"><summary>The grade 8–9 topics (where the top marks are)</summary><div class="in"><p>Quadratic simultaneous equations · transforming graphs y = f(x) · algebraic proof · completing the square · nth term of a quadratic sequence · quadratic inequalities · velocity–time graphs (area and gradient) · circle theorem proofs · equation of a tangent to a circle · vector proof · probability questions that lead to an equation · iteration · functions (inverse and composite) · the sine and cosine rules and ½ab sin C · 3D trigonometry · histograms · conditional probability · surds · bounds · algebraic fractions.</p><p>A grade 9 usually needs around 75–80% overall on Higher, so you must also be <b>flawless</b> on grades 4–7: most lost marks are careless ones on easier questions.</p></div></details>
+</div>
 <div class="msum" id="msum"></div>
 <div class="chips" id="mfilt"></div>
 <div id="mlist"></div>
@@ -534,7 +553,7 @@ function drawTopics(){
     return `<section class="strand"><h3>${s}</h3><ul class="trows">${ts.map(t=>`<li class="${t.gcse?"g":""}${st.rag[t.i]?" rag-"+st.rag[t.i]:""}">
       <span class="tk"><span class="rag" role="group" aria-label="How confident are you with ${t.n}?">${[["r","Red: don't get it"],["o","Orange: getting there"],["g","Green: confident"]].map(([k,l])=>`<button type="button" class="${k}${st.rag[t.i]===k?" on":""}" data-i="${t.i}" data-k="${k}" aria-pressed="${st.rag[t.i]===k}" title="${l}" aria-label="${l}"></button>`).join("")}</span><span class="tn">${t.n}</span></span>
       <span class="badges">${t.nc?`<span class="b nc" title="Good to practise without a calculator">✱ Non-calc</span>`:""}${t.gcse?`<span class="b gc" title="May not be in your school mock, but can come up in the real GCSE">GCSE only</span>`:""}</span>
-      <span class="acts">${t.clips.map(c=>`<a class="mw" href="${mwUrl(c)}" target="_blank" rel="noopener" title="MathsWatch clip ${c}: video and questions">MW ${c}</a>`).join("")}${t.gens.length?`<button class="btn sm p" data-pr="${t.i}">Practise</button>`:""}</span></li>`).join("")}</ul></section>`}).join("")||`<p class="noresult">Nothing here. Nice work.</p>`;
+      <span class="acts">${t.clips.map(c=>`<a class="mw" href="${mwUrl(c)}" target="_blank" rel="noopener" title="MathsWatch clip ${c}: video and questions">MW ${c}</a>`).join("")}<a class="mw cm" href="https://corbettmaths.com/?s=${encodeURIComponent(t.n.replace(/\(.*?\)/g,"").split(/[:,;]/)[0].trim())}" target="_blank" rel="noopener" title="Corbettmaths: video, practice questions and worksheets for ${t.n}">Corbett</a>${t.gens.length?`<button class="btn sm p" data-pr="${t.i}">Practise</button>`:""}</span></li>`).join("")}</ul></section>`}).join("")||`<p class="noresult">Nothing here. Nice work.</p>`;
   $("mlist").querySelectorAll(".rag button").forEach(b=>b.onclick=()=>{const i=b.dataset.i,k=b.dataset.k;if(st.rag[i]===k)delete st.rag[i];else st.rag[i]=k;save();
     const li=b.closest("li");li.classList.remove("rag-r","rag-o","rag-g");if(st.rag[i])li.classList.add("rag-"+st.rag[i]);
     li.querySelectorAll(".rag button").forEach(x=>{const on=st.rag[i]===x.dataset.k;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});summary()});
