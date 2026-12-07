@@ -1,0 +1,188 @@
+/* GCSEasy Maths mini-site: home, topics, topic pages, practice, formulas, flashcards, exam. */
+(function(){
+const M=window.MCORE,N=window.MNOTES||{},S=window.Subsite,esc=S.esc,h=S.href;
+const KEY="maths-v1";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+st.rag=st.rag||{};st.tally=st.tally||{r:0,t:0};st.best=st.best||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let PAPER=(()=>{let p="";try{p=localStorage.getItem("gcseasy-mathspaper")||"1"}catch(e){}return ["1","2","3"].includes(p)?p:"1"})();
+const setPaper=p=>{PAPER=p;try{localStorage.setItem("gcseasy-mathspaper",p)}catch(e){}};
+const slug=n=>n.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const TOP=M.T.map(([s,n,f,c,g],i)=>({i,s,n,slug:slug(n),nc:f.includes("n"),clips:c,gens:g,note:N[n]||{}}));
+const STRANDS=["Number","Algebra","Ratio & Proportion","Geometry","Trigonometry","Probability","Statistics"].filter(s=>TOP.some(t=>t.s===s));
+const bySlug=Object.fromEntries(TOP.map(t=>[t.slug,t]));
+const ordered=STRANDS.flatMap(s=>TOP.filter(t=>t.s===s));
+const rag=t=>st.rag[t.i]||"";
+const RAGL={r:"Red: I don't get it",o:"Orange: getting there",g:"Green: confident"};
+const corbett=t=>"https://corbettmaths.com/?s="+encodeURIComponent(t.n.replace(/\(.*?\)/g,"").split(/[:,;/]/)[0].trim());
+/* step-by-step lessons (from lessons-maths.js) linked to topics */
+const LMAP={indices:["Laws of Indices","Negative and Fractional Indices","Surds Calculations","Rationalising Fractional Surds","Laws of Indices (algebra)"],percent:["Percentages of an Amount","Reverse Percentages","Compound Interest","Depreciation"],bounds:["Error Intervals","Calculating with Bounds"],ratio:["Sharing in a Ratio","Three Part Ratios","Direct Proportion","Inverse Proportion","Recipes","Writing Ratios as Fractions"],lines:["Linear Graphs","Perpendicular Lines"],quadratics:["Factorising Quadratics","Solving Quadratic Equations","The Quadratic Formula","Completing the Square","Quadratic Graphs"],simul:["Linear Simultaneous Equations","Quadratic Simultaneous Equations"],sequences:["Linear Sequences","Quadratic Sequences","Geometric Sequences"],trig:["SOHCAHTOA Side Lengths","SOHCAHTOA Angles","Sine Rule","Cosine Rule","Area of a Triangle","Exact Trigonometry"],angles:["Angles in Parallel Lines","Angles in Polygons","Triangles & Quadrilaterals"],circles:["Circle Theorems","Area & Circumference of Circles","Circle Sectors"],area:["Area of 2D Shapes","Volume of 3D Shapes","Surface Area of 3D Shapes","Cylinders, Cones & Spheres"],prob:["Probability Trees (Independent)","Probability Trees (Dependent)","Venn Diagrams","Probability from a Table","Two Way Tables","Frequency Trees","Set Theory","Relative Frequency"],averages:["Averages","Averages from a Table","Grouped Frequency Tables","Reverse Mean","Averages from a Stem and Leaf"],histograms:["Histograms"],boxplots:["Box Plots","Interquartile Range","Cumulative Frequency Graphs"]};
+const LESSONS=(window.LESSONS&&window.LESSONS.maths)||[];
+const lessonFor=t=>{const id=Object.keys(LMAP).find(k=>LMAP[k].includes(t.n));return id&&LESSONS.find(l=>l.id===id)};
+function openLesson(id){if(window.Study&&Study.lesson)Study.lesson(id)}
+
+/* ---------- shared bits ---------- */
+function progressBar(list){const n=list.length,c=k=>list.filter(t=>rag(t)===k).length,g=c("g"),o=c("o"),r=c("r");
+  return {g,o,r,u:n-g-o-r,n,html:`<div class="ssprog" role="img" aria-label="${g} green, ${o} orange, ${r} red out of ${n}"><i class="g" style="width:${g/n*100}%"></i><i class="o" style="width:${o/n*100}%"></i><i class="r" style="width:${r/n*100}%"></i></div>`}}
+const paperSeg=()=>`<div class="ssseg" role="group" aria-label="Paper you're revising for">${[["1","Paper 1 (no calculator)"],["2","Paper 2"],["3","Paper 3"]].map(([p,l])=>`<button type="button" data-paper="${p}" class="${PAPER===p?"on":""}" aria-pressed="${PAPER===p}">${l}</button>`).join("")}</div>`;
+function wirePaper(root,after){root.querySelectorAll("[data-paper]").forEach(b=>b.onclick=()=>{setPaper(b.dataset.paper);root.querySelectorAll("[data-paper]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});if(after)after()})}
+const row=t=>`<li><a href="${h("topics/"+t.slug)}" data-ss><span class="dot ${rag(t)||"u"}" title="${rag(t)?RAGL[rag(t)]:"Not rated yet"}"></span><span class="nm">${esc(t.n)}</span>${t.note.g?`<span class="gr">Grade ${t.note.g}</span>`:""}<span class="chev" aria-hidden="true">›</span></a></li>`;
+
+/* ---------- home ---------- */
+function home(){
+  const pb=progressBar(TOP),last=st.last&&bySlug[st.last];
+  const reds=TOP.filter(t=>rag(t)==="r").slice(0,5);
+  const html=`<h1>Maths</h1><p class="sslead">Edexcel GCSE Higher (1MA1). Every topic, with a method, a worked example and questions to try.</p>
+  ${last?`<a class="sscont" href="${h("topics/"+last.slug)}" data-ss><span><span>Carry on where you left off</span><b>${esc(last.n)}</b></span><span class="go">Open ›</span></a>`:`<a class="sscont" href="${h("topics")}" data-ss><span><span>New here?</span><b>Start with the topic list</b></span><span class="go">Topics ›</span></a>`}
+  <div class="ssbox"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px"><b>Your topics</b><span class="sstally">${pb.g} of ${pb.n} confident</span></div>${pb.html}
+   <div class="sskey"><span><span class="dot g"></span> <b>${pb.g}</b> green</span><span><span class="dot o"></span> <b>${pb.o}</b> orange</span><span><span class="dot r"></span> <b>${pb.r}</b> red</span><span><span class="dot u"></span> <b>${pb.u}</b> not rated</span></div></div>
+  <h2>Revise</h2>
+  <div class="ssgrid">
+   <a class="sstile" href="${h("practice")}" data-ss><b>Practise questions</b><span>Endless questions with the working shown</span></a>
+   <a class="sstile" href="${h("practice?mode=mini")}" data-ss><b>10-question mini mock</b><span>Mixed topics for your paper, with a score</span></a>
+   <a class="sstile" href="${h("flashcards")}" data-ss><b>Flashcards</b><span>The formulas and facts you must know</span></a>
+   <a class="sstile" href="${h("formulas")}" data-ss><b>Formulas</b><span>What's on the sheet and what you must learn</span></a>
+  </div>
+  <h2>Which paper are you revising for?</h2>${paperSeg()}
+  <p class="sstally" style="margin-top:8px">This sets the practice: Paper 1 questions are designed to be done without a calculator.</p>
+  ${reds.length?`<h2>Fix these first</h2><p class="sslead" style="margin-bottom:10px">Topics you marked red.</p><ul class="sslist">${reds.map(row).join("")}</ul>`:""}
+  <h2>Topics by area</h2>
+  <ul class="sslist">${STRANDS.map(s=>{const l=TOP.filter(t=>t.s===s),p=progressBar(l);return `<li><a href="${h("topics#"+slug(s))}" data-ss><span class="nm">${s}<span style="display:block;margin-top:6px;max-width:260px">${p.html}</span></span><span class="gr">${p.g}/${p.n} green</span><span class="chev" aria-hidden="true">›</span></a></li>`}).join("")}</ul>
+  ${LESSONS.length?`<h2>Step-by-step lessons</h2><p class="sslead" style="margin-bottom:10px">Short guided lessons with diagrams and checks along the way.</p><div class="ssgrid">${LESSONS.map(l=>`<button type="button" class="sstile" data-lesson="${l.id}"><b>${esc(l.title)}</b><span>About ${l.mins||8} minutes</span></button>`).join("")}</div>`:""}`;
+  return {title:"",html,after:root=>{wirePaper(root);root.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson))}};
+}
+
+/* ---------- topic list ---------- */
+let tfilt="all",tq="";
+function topics(){
+  const html=`<h1>Topics</h1><p class="sslead">All ${TOP.length} Higher topics. Open one to learn it, then rate how confident you feel.</p>
+  <input class="sssearch" id="tq" type="search" placeholder="Search topics, e.g. surds" value="${esc(tq)}" aria-label="Search topics">
+  <div class="ssfilter" id="tf">${[["all","All"],["r","Red"],["o","Orange"],["u","Not rated"],["nc","Non-calculator"],["hi","Grade 7 to 9"]].map(([k,l])=>`<button type="button" data-f="${k}" class="${tfilt===k?"on":""}">${l}</button>`).join("")}</div>
+  <div id="tl"></div>`;
+  return {title:"Topics",html,after:root=>{
+    const draw=()=>{const q=tq.trim().toLowerCase();const ok=t=>(!q||t.n.toLowerCase().includes(q))&&(tfilt==="all"||(tfilt==="u"&&!rag(t))||(tfilt===rag(t))||(tfilt==="nc"&&t.nc)||(tfilt==="hi"&&(t.note.g||0)>=7));
+      const out=STRANDS.map(s=>{const l=TOP.filter(t=>t.s===s&&ok(t));if(!l.length)return "";const all=TOP.filter(t=>t.s===s),p=progressBar(all);
+        return `<div class="ssstrand" id="${slug(s)}"><h2>${s}</h2><span>${p.g} of ${p.n} green</span></div><ul class="sslist">${l.map(row).join("")}</ul>`}).join("");
+      root.querySelector("#tl").innerHTML=out||`<p class="sslead">No topics match. Try a different search or filter.</p>`};
+    draw();root.querySelector("#tq").oninput=e=>{tq=e.target.value;draw()};
+    root.querySelectorAll("#tf button").forEach(b=>b.onclick=()=>{tfilt=b.dataset.f;root.querySelectorAll("#tf button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+    if(location.hash){const t=root.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),40)}
+  }};
+}
+
+/* ---------- a topic ---------- */
+function topic(sl){
+  const t=bySlug[sl];if(!t)return null;st.last=t.slug;save();
+  const n=t.note,idx=ordered.indexOf(t),prev=ordered[idx-1],next=ordered[idx+1],les=lessonFor(t);
+  let k=0;const sec=(title,body,cls)=>`<section class="sssec${cls?" "+cls:""}"><h2><i>${++k}</i>${title}</h2>${body}</section>`;
+  const ex=n.e?`<div class="ssex"><div class="q">${esc(n.e[0])}</div>${n.e.slice(1,-1).map(l=>`<div class="ln">${esc(l)}</div>`).join("")}<div class="ans">${esc(n.e[n.e.length-1])}</div></div>`:"";
+  const html=`<div class="sstopic"><aside class="ssside" aria-label="${t.s} topics"><p>${t.s}</p>${TOP.filter(x=>x.s===t.s).map(x=>`<a href="${h("topics/"+x.slug)}" data-ss${x===t?' aria-current="page"':""}><span class="dot ${rag(x)||"u"}"></span>${esc(x.n)}</a>`).join("")}</aside>
+  <div><p class="sscrumb"><a href="${h("topics")}" data-ss>Topics</a> › <a href="${h("topics#"+slug(t.s))}" data-ss>${t.s}</a></p>
+  <h1>${esc(t.n)}</h1>
+  <div class="ssmeta">${n.g?`<span>Around grade ${n.g}</span>`:""}${t.nc?`<span>Often on the non-calculator paper</span>`:""}${t.clips.length?`<span>MathsWatch ${t.clips.join(", ")}</span>`:""}</div>
+  ${n.k?sec("The idea",`<p>${esc(n.k)}</p>`):""}
+  ${n.s?sec("How to do it",`<ol>${n.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`):""}
+  ${ex?sec("Worked example",ex):""}
+  ${n.m?sec("Watch out",`<p>${esc(n.m)}</p>`,"warnsec"):""}
+  ${t.gens.length?sec("Try it",`<div id="tq1"></div>`):""}
+  ${sec("Watch and practise more",`<div class="sslinks">
+    ${les?`<a href="#" data-lesson="${les.id}"><b>Step-by-step lesson</b><span>${esc(les.title)}</span></a>`:""}
+    ${t.clips.map(c=>`<a href="${M.mwUrl(c)}" target="_blank" rel="noopener"><b>MathsWatch clip ${c}</b><span>Video and questions (school login)</span></a>`).join("")}
+    <a href="${corbett(t)}" target="_blank" rel="noopener"><b>Corbettmaths</b><span>Video, worksheet and answers</span></a>
+    <a href="https://mathsgenie.co.uk/gcse/maths/edexcel/questions" target="_blank" rel="noopener"><b>Maths Genie</b><span>Past exam questions on this topic</span></a></div>`)}
+  ${sec("How confident are you?",`<div class="ssrag" id="rg">${["r","o","g"].map(c=>`<button type="button" data-c="${c}" class="${c}${rag(t)===c?" on":""}" aria-pressed="${rag(t)===c}"><span class="dot ${c}"></span>${{r:"Don't get it",o:"Getting there",g:"Confident"}[c]}</button>`).join("")}</div>`)}
+  <nav class="sspn" aria-label="Next and previous topic">${prev?`<a href="${h("topics/"+prev.slug)}" data-ss><span>‹ Previous</span>${esc(prev.n)}</a>`:"<span></span>"}${next?`<a class="nx" href="${h("topics/"+next.slug)}" data-ss><span>Next ›</span>${esc(next.n)}</a>`:""}</nav>
+  </div></div>`;
+  return {title:t.n,wide:true,html,after:root=>{
+    root.querySelectorAll("#rg button").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(st.rag[t.i]===c)delete st.rag[t.i];else st.rag[t.i]=c;save();
+      root.querySelectorAll("#rg button").forEach(x=>{const on=st.rag[t.i]===x.dataset.c;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+      const cur=root.querySelector('.ssside a[aria-current] .dot');if(cur)cur.className="dot "+(st.rag[t.i]||"u")});
+    root.querySelectorAll("[data-lesson]").forEach(a=>a.onclick=e=>{e.preventDefault();openLesson(a.dataset.lesson)});
+    if(t.gens.length)Practice(root.querySelector("#tq1"),{pool:()=>[t],count:3,inline:true});
+  }};
+}
+
+/* ---------- practice engine ---------- */
+function parse(s){s=String(s).trim().replace(/[£€$°%,]|cm³|cm²|cm|km\/h|km|mm|m\b|g\b/gi,"").replace(/−/g,"-").trim();if(!s)return NaN;
+  let m=s.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);if(m){const w=+m[1];return w+(w<0?-1:1)*(+m[2]/+m[3])}
+  m=s.match(/^(-?\d*\.?\d+)\s*\/\s*(-?\d*\.?\d+)$/);if(m)return +m[1]/+m[2];return parseFloat(s)}
+function toFrac(x){for(let d=1;d<=400;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9)return `${n}/${d}`.replace("-","−")}return String(+x.toFixed(4))}
+const showAns=(a,q)=>a.map(v=>q.frac&&Math.abs(v-Math.round(v))>1e-9?toFrac(v):(+v.toFixed(4))).join(", ");
+function Practice(box,o){let n=0,right=0,cur=null;
+  function next(){if(o.count&&n>=o.count){box.innerHTML=`<div class="ssq"><p class="qt">${right} out of ${o.count} right.</p><p class="tag">${right===o.count?"Nice. Mark this topic green if you feel confident.":"Read the worked example again, then try more."}</p><div class="row"><button class="btn p" type="button" id="pa">Try ${o.count} more</button>${o.inline?`<a class="btn" href="${h("practice?topic="+o.pool()[0].slug)}" data-ss>Practise this topic more</a>`:""}</div></div>`;
+      box.querySelector("#pa").onclick=()=>{n=0;right=0;next()};if(o.onEnd)o.onEnd(right);return}
+    const p=o.pool();const t=p[Math.floor(Math.random()*p.length)];const g=t.gens[Math.floor(Math.random()*t.gens.length)];cur=Object.assign({t},M.G[g]());draw()}
+  function draw(){const q=cur;
+    const head=`<div class="tag">${[o.inline?"":esc(q.t.n),o.count?`Question ${n+1} of ${o.count}`:""].filter(Boolean).join(" · ")}</div>`;
+    if(q.opts){box.innerHTML=`<div class="ssq">${head}<p class="qt">${q.q}</p><div class="opts">${q.opts.map((x,j)=>`<button class="opt" type="button" data-j="${j}">${x}</button>`).join("")}</div><div class="fbw"></div></div>`;
+      box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;box.querySelectorAll(".opt").forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===q.c)x.classList.add("right");else if(k===j)x.classList.add("wrong")});done(j===q.c)})}
+    else{const ans=Array.isArray(q.a)?q.a:[q.a],labels=q.labels||ans.map(()=>"");
+      box.innerHTML=`<div class="ssq">${head}<p class="qt">${q.q}</p><div class="pins">${ans.map((_,k)=>`<label>${labels[k]?`<span>${labels[k]}</span>`:""}<input data-k="${k}" inputmode="text" autocomplete="off" placeholder="${q.frac?"e.g. 3/4":"Answer"}" aria-label="${labels[k]||"Answer"}"></label>`).join("")}${q.unit?`<span class="tag">${q.unit}</span>`:""}<button class="btn p" type="button" data-chk>Check</button></div><div class="fbw"></div></div>`;
+      const ins=[...box.querySelectorAll(".pins input")];
+      const go=()=>{const vals=ins.map(i=>parse(i.value));if(vals.some(isNaN)){box.querySelector(".fbw").innerHTML='<div class="fb no">Fill in every box with a number (fractions like 3/4 are fine).</div>';return}
+        const tol=q.tol!=null?q.tol:q.frac?.0015:Math.max(1e-6,Math.abs(ans[0])*1e-6);const ok=vals.every((v,k)=>Math.abs(v-ans[k])<=tol+1e-9);
+        ins.forEach(i=>i.disabled=true);box.querySelector("[data-chk]").disabled=true;done(ok,ans)};
+      box.querySelector("[data-chk]").onclick=go;ins.forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")go()});if(!o.inline)ins[0].focus()}}
+  function done(ok,ans){st.tally.t++;if(ok){st.tally.r++;right++;if(window.GCSEasy&&GCSEasy.addXP)GCSEasy.addXP(1,"maths",80)}save();
+    const q=cur;box.querySelector(".fbw").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Correct":"Not quite"+(ans?`. Answer: ${showAns(ans,q)}${q.unit?" "+q.unit:""}`:"")}</div><div class="work"><b>Working</b><br>${q.w}</div><div class="row"><button class="btn p" type="button" data-nx>${o.count&&n>=o.count-1?"See score":"Next question"}</button>${o.inline?"":`<a class="btn" href="${h("topics/"+q.t.slug)}" data-ss>Learn this topic</a>`}</div>`;
+    box.querySelector("[data-nx]").onclick=()=>{n++;next()};if(o.onAnswer)o.onAnswer()}
+  next()}
+
+function practice(params){
+  const withGen=TOP.filter(t=>t.gens.length);let mode=params.get("mode")||(params.get("topic")?"topic":"mix"),tsl=params.get("topic")||st.ptopic||withGen[0].slug;
+  if(!bySlug[tsl]||!bySlug[tsl].gens.length)tsl=withGen[0].slug;
+  const calc=PAPER!=="1";
+  const html=`<h1>Practice</h1><p class="sslead">${calc?`Paper ${PAPER}: calculator allowed, but write your working down.`:"Paper 1: no calculator. Work these out on paper."} Every question shows the full working after you answer.</p>
+  <div class="ssfilter" id="pm">${[["mix","Mixed topics"],["topic","One topic"],["mini","Mini mock (10)"]].map(([k,l])=>`<button type="button" data-m="${k}" class="${mode===k?"on":""}">${l}</button>`).join("")}</div>
+  <div id="tsel" ${mode==="topic"?"":"hidden"} style="margin:8px 0 10px"><select class="sssearch" id="ts" aria-label="Choose a topic">${STRANDS.map(s=>`<optgroup label="${s}">${withGen.filter(t=>t.s===s).map(t=>`<option value="${t.slug}"${t.slug===tsl?" selected":""}>${esc(t.n)}</option>`).join("")}</optgroup>`).join("")}</select></div>
+  <p class="sstally" id="ptl">${st.tally.r} of ${st.tally.t} right so far${st.best[PAPER]?` · best mini mock: ${st.best[PAPER]}/10`:""}</p>
+  <div id="pbox"></div>`;
+  return {title:"Practice",html,after:root=>{
+    const tally=()=>{root.querySelector("#ptl").textContent=`${st.tally.r} of ${st.tally.t} right so far`+(st.best[PAPER]?` · best mini mock: ${st.best[PAPER]}/10`:"")};
+    const pool=()=>{if(mode==="topic")return [bySlug[tsl]];const p=withGen.filter(t=>PAPER==="1"?t.nc:true);return p.length?p:withGen};
+    const run=()=>Practice(root.querySelector("#pbox"),{pool,count:mode==="mini"?10:0,onAnswer:tally,onEnd:r=>{if(mode==="mini"&&r>(st.best[PAPER]||0)){st.best[PAPER]=r;save();tally()}}});
+    root.querySelectorAll("#pm button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;root.querySelectorAll("#pm button").forEach(x=>x.classList.toggle("on",x===b));root.querySelector("#tsel").hidden=mode!=="topic";run()});
+    root.querySelector("#ts").onchange=e=>{tsl=e.target.value;st.ptopic=tsl;save();run()};
+    run()}};
+}
+
+/* ---------- formulas, flashcards, exam ---------- */
+function formulas(){return {title:"Formulas",html:`<h1>Formulas</h1><p class="sslead">The ones in <b>Learn these</b> are not on the exam formulae sheet, so you need them in your head.</p><div class="ssbox mform">${M.FORMULAS_HTML}</div>`}}
+let fcStrand="all";
+function flashcards(){
+  const STR={all:"All",N:"Number",A:"Algebra",G:"Geometry",S:"Stats and probability"};
+  const html=`<h1>Flashcards</h1><p class="sslead">Tap the card to flip it. Cards you get wrong come back.</p>
+  <div class="ssfilter" id="ff">${Object.entries(STR).map(([k,l])=>`<button type="button" data-s="${k}" class="${fcStrand===k?"on":""}">${l}</button>`).join("")}</div>
+  <p class="sstally" id="fcp"></p><button type="button" class="ssfc" id="fc"></button>
+  <div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn b" type="button" id="fa" style="flex:1">Again</button><button class="btn g" type="button" id="fg" style="flex:1">Got it</button></div>`;
+  return {title:"Flashcards",html,after:root=>{let deck=[],i=0,back=false,got=0;
+    const deal=()=>{deck=M.shuf(M.CARDS.filter(c=>fcStrand==="all"||c[0]===fcStrand).slice());i=0;got=0;back=false;show()};
+    const show=()=>{const c=deck[i],el=root.querySelector("#fc");root.querySelector("#fcp").textContent=deck.length?`${got} of ${deck.length} learnt`:"";
+      if(!c){el.className="ssfc";el.innerHTML=`All done<small>Tap to go again</small>`;el.onclick=deal;return}
+      el.className="ssfc"+(back?" back":"");el.innerHTML=`${esc(back?c[2]:c[1])}<small>${back?"Answer":"Tap to flip"}</small>`;el.onclick=()=>{back=!back;show()}};
+    root.querySelector("#fa").onclick=()=>{if(!deck[i])return;deck.push(deck[i]);i++;back=false;show()};
+    root.querySelector("#fg").onclick=()=>{if(!deck[i])return;got++;i++;back=false;show()};
+    root.querySelectorAll("#ff button").forEach(b=>b.onclick=()=>{fcStrand=b.dataset.s;root.querySelectorAll("#ff button").forEach(x=>x.classList.toggle("on",x===b));deal()});deal()}};
+}
+function exam(){
+  const hi=TOP.filter(t=>(t.note.g||0)>=8);
+  const html=`<h1>Exam</h1><p class="sslead">Three papers, all Higher tier. Paper 1 is non-calculator; Papers 2 and 3 allow a calculator.</p>
+  <div class="ssbox mtips">${M.TIPS_HTML}</div>
+  <h2>Past papers and exam questions</h2>
+  <div class="sslinks">
+   <a href="https://mathsgenie.co.uk/gcse/maths/edexcel/questions" target="_blank" rel="noopener"><b>Maths Genie question bank</b><span>Edexcel questions by topic and grade, with answers</span></a>
+   <a href="https://mathsgenie.co.uk/gcse/maths/edexcel/papers" target="_blank" rel="noopener"><b>Maths Genie past papers</b><span>Edexcel papers with mark schemes</span></a>
+   <a href="https://mathsgenie.co.uk/gcse/maths/edexcel/predicted-papers" target="_blank" rel="noopener"><b>Predicted papers</b><span>Full mock papers</span></a>
+   <a href="https://mathsgenie.co.uk/gcse/maths/edexcel/45-min-tests" target="_blank" rel="noopener"><b>45-minute tests</b><span>Short timed tests</span></a>
+   <a href="https://corbettmaths.com/contents/" target="_blank" rel="noopener"><b>Corbettmaths</b><span>Videos, worksheets and practice questions</span></a>
+   <a href="https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html" target="_blank" rel="noopener"><b>Pearson Edexcel</b><span>Official past papers</span></a></div>
+  <h2>The grade 8 and 9 topics</h2><p class="sslead" style="margin-bottom:10px">A grade 9 needs these, and no careless slips on the easier questions.</p>
+  <ul class="sslist">${hi.map(row).join("")}</ul>`;
+  return {title:"Exam",html}}
+
+S.start({id:"maths",name:"Maths",short:"Ma",base:"/maths",tagline:"Edexcel Higher",
+  nav:[["","Home","home"],["topics","Topics","list"],["practice","Practice","pencil"],["formulas","Formulas","sigma"],["flashcards","Cards","cards"],["exam","Exam","exam"]],
+  bottom:["","topics","practice","formulas","exam"],
+  route(p,q){if(p==="")return home();if(p==="topics")return topics();if(p.startsWith("topics/"))return topic(p.slice(7));
+    if(p==="practice")return practice(q);if(p==="formulas")return formulas();if(p==="flashcards")return flashcards();if(p==="exam")return exam();return null}});
+if(window.Study&&Study.init)try{Study.init({id:"maths",key:"maths-cards-v1",topics:{N:"Number",A:"Algebra",G:"Geometry",S:"Stats and probability"},cards:[],figs:{},sets:[],noQuiz:true})}catch(e){}
+})();
