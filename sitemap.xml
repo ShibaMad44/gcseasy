@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gcseasy.pages.dev/biology.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://gcseasy.pages.dev/chemistry.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://gcseasy.pages.dev/citizenship.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gcseasy.pages.dev/biology/</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gcseasy.pages.dev/chemistry/</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gcseasy.pages.dev/citizenship/</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://gcseasy.pages.dev/combined-science.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://gcseasy.pages.dev/english-language.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://gcseasy.pages.dev/english-literature.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://gcseasy.pages.dev/french.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://gcseasy.pages.dev/geography.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gcseasy.pages.dev/english-language/</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gcseasy.pages.dev/english-literature/</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gcseasy.pages.dev/french/</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gcseasy.pages.dev/geography/</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://gcseasy.pages.dev/</loc><lastmod>2026-11-07</lastmod><priority>1.0</priority></url>
   <url><loc>https://gcseasy.pages.dev/maths/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://gcseasy.pages.dev/maths/topics</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
@@ -137,7 +137,7 @@
   <url><loc>https://gcseasy.pages.dev/maths/topics/probability-trees-independent</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://gcseasy.pages.dev/maths/topics/probability-trees-dependent</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://gcseasy.pages.dev/maths/topics/probability-equations</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
-  <url><loc>https://gcseasy.pages.dev/physics.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gcseasy.pages.dev/physics/</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://gcseasy.pages.dev/privacy.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://gcseasy.pages.dev/resources.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://gcseasy.pages.dev/tools.html</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>

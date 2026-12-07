@@ -223,3 +223,27 @@ body.ss .totop{display:none}
 .sssheet .x{float:right;border:0;background:none;font-size:1.3rem;color:var(--muted);cursor:pointer}
 .sssheet .all{display:block;margin-top:12px;font-weight:700;color:var(--ink)}
 .pnpc{display:none}@media (min-width:1000px){.pnpc{display:block}.pnph{display:none}}
+
+/* ---------- skin for the notes-based subject pages ---------- */
+body.skin .wrap{max-width:none!important;padding:0!important;margin:0!important}
+body.skin .wrap>div[id^="p-"]{max-width:1240px}
+body.skin #p-sshome,body.skin #p-ssidx,body.skin #p-rev{max-width:none}
+body.skin .tabwrap,body.skin .subside,body.skin .sitefoot,body.skin .crumbs{display:none!important}
+body.skin .sublayout{display:block!important}
+body.sstopicpage #p-rev>:not(.sstwrap){display:none!important}
+body.sstopicpage #ssnotes>section.topic:not(.sscur){display:none!important}
+body.sstopicpage #ssnotes>section.topic{border:0;background:none;box-shadow:none;padding:0;margin:0}
+body.sstopicpage #ssnotes>section.topic>.th{display:none}
+body.sstopicpage #ssnotes>section.topic>.tbody{display:block!important;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 22px 20px}
+body.sstopicpage #ssnotes .tclose,body.sstopicpage #ssnotes .revtools{display:none!important}
+body.sstopicpage .ssmeta .tdone{font:700 .84rem var(--body);padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;position:static}
+body.sstopicpage .ssmeta .tdone.on{background:var(--good-soft);border-color:var(--good)}
+.ssaside .kp{margin:0;max-width:none;background:var(--ss-soft);border:0}
+.ssaside .tout{margin:0;background:var(--surface)}
+.ssaside .lsg{margin:0}
+.ssaside .lsg p{display:none}
+.ssaside .lsbtn{width:100%!important}
+body.skin #p-ssidx h1,body.skin #p-sshome h1{margin-top:0}
+body.skin .papersw{margin:0}
+body.skin #papers{display:none!important}
+@media (max-width:999px){body.skin .sstgrid>.ssaside{order:-1}}

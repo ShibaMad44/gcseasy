@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="Free OCR GCSE Citizenship Studies (Politics) revision: democracy, rights, the constitution, law and the legal system, with exam questions.">
-<link rel="canonical" href="https://gcseasy.pages.dev/citizenship.html">
+<link rel="canonical" href="https://gcseasy.pages.dev/citizenship/">
 <meta property="og:title" content="GCSEasy">
 <meta property="og:description" content="Free OCR GCSE Citizenship Studies (Politics) revision: democracy, rights, the constitution, law and the legal system, with exam questions.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gcseasy.pages.dev/citizenship.html">
 <meta name="theme-color" content="#F3F6F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F151C" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GCSE Citizenship and Politics Revision (OCR) · GCSEasy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<link rel="stylesheet" href="shared/study.css">
-<link rel="stylesheet" href="shared/site.css">
-<link rel="stylesheet" href="shared/theme.css">
-<script src="shared/config.js"></script>
-<script src="shared/account.js"></script>
-<script src="shared/site.js"></script>
-<script src="shared/resources.js" defer></script>
+<link rel="stylesheet" href="/shared/study.css">
+<link rel="stylesheet" href="/shared/site.css">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/shared/subsite.css">
+<script src="/shared/config.js"></script>
+<script src="/shared/account.js"></script>
+<script src="/shared/site.js"></script>
+<script src="/shared/resources.js" defer></script>
 <style>
 :root{--accent:#2F6B3A;--accent-soft:#E3F1E5}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#7FCB8C;--accent-soft:#1B3020}}
@@ -35,9 +36,9 @@
 </style>
 </head>
 <body>
-<header class="sitebar"><div class="in"><a class="brand" href="index.html" aria-label="GCSEasy home">GCS<mark>Easy</mark></a><nav class="sitenav" aria-label="Site"><a href="index.html#subjects" aria-current="page">Subjects</a><a href="tools.html">Study tools</a><a href="resources.html">Resources</a><button class="themebtn" type="button" data-theme-toggle><i></i></button></nav></div></header>
+<header class="sitebar"><div class="in"><a class="brand" href="/index.html" aria-label="GCSEasy home">GCS<mark>Easy</mark></a><nav class="sitenav" aria-label="Site"><a href="/index.html#subjects" aria-current="page">Subjects</a><a href="/tools.html">Study tools</a><a href="/resources.html">Resources</a><button class="themebtn" type="button" data-theme-toggle><i></i></button></nav></div></header>
 <div class="wrap">
-<p class="crumbs"><a href="index.html#subjects">Subjects</a> / Humanities</p>
+<p class="crumbs"><a href="/index.html#subjects">Subjects</a> / Humanities</p>
 <header class="top">
   <div class="tile"><small>C</small>Ci</div>
   <div><h1>Citizenship Studies</h1><p class="sub">OCR · J270 · also taught as "Politics" · Papers 1, 2 and 3</p></div>
@@ -348,9 +349,9 @@ document.querySelectorAll(".papersw a").forEach(a=>a.classList.toggle("on",a.dat
 </div>
 </div>
 
-<footer class="sitefoot"><div class="in"><span class="brand">GCS<mark>Easy</mark></span><nav aria-label="Footer"><a href="index.html#subjects">Subjects</a><a href="tools.html">Study tools</a><a href="resources.html">Resources</a><a href="index.html#papers">Past papers</a><a href="privacy.html">Privacy</a></nav><p>Free GCSE revision. Questions are original and written in the style of the real exams. Not affiliated with any exam board. Your progress stays in your browser unless you make a free account to sync it.</p></div></footer>
-<script src="shared/lessons.js"></script><script src="shared/lessons-citizenship.js"></script><script src="shared/study.js"></script><script src="shared/keypoints.js"></script>
-<script src="shared/guide.js"></script>
+<footer class="sitefoot"><div class="in"><span class="brand">GCS<mark>Easy</mark></span><nav aria-label="Footer"><a href="/index.html#subjects">Subjects</a><a href="/tools.html">Study tools</a><a href="/resources.html">Resources</a><a href="/index.html#papers">Past papers</a><a href="/privacy.html">Privacy</a></nav><p>Free GCSE revision. Questions are original and written in the style of the real exams. Not affiliated with any exam board. Your progress stays in your browser unless you make a free account to sync it.</p></div></footer>
+<script src="/shared/lessons.js"></script><script src="/shared/lessons-citizenship.js"></script><script src="/shared/study.js"></script><script src="/shared/keypoints.js"></script>
+<script src="/shared/guide.js"></script>
 <script>
 const TOPICS_ALL={DE:"Democracy",RR:"Rights",BC:"Constitution",LG:"Government",ME:"Media",LW:"Law",LS:"Legal system",WW:"Wider world",CA:"Action"};
 const PT={"1":["RR","LW","LS","DE","BC","LG","ME","WW"],"2":["RR","LW","LS","DE","BC","LG","ME","WW","CA"],"3":["RR","LW","LS","WW"]}[CPAPER];
@@ -614,5 +615,6 @@ const PSETS={"1":["p1","mcq"],"2":["written","action"],"3":["ext"]}[CPAPER];
 window.LESSON_PAPER=CPAPER;Study.init({id:"citizenship",key:"cit-v1",topics:TOPICS,groups:[["Rights and the law",["RR","LW","LS"]],["Democracy and government",["DE","BC","LG","ME"]],["The UK and the wider world",["WW"]],["Citizenship action",["CA"]]].map(([n,ks])=>[n,ks.filter(k=>PT.includes(k))]).filter(g=>g[1].length),cards:CARDS.filter(c=>PT.includes(c[0])),figs:FIGS,sets:PSETS.map(k=>SETS_ALL[k])});
 document.querySelectorAll("#p-rev section.topic").forEach(s=>{s.hidden=!PT.includes(s.id)});
 </script>
+<script src="/shared/subskin.js"></script>
 </body>
 </html>
