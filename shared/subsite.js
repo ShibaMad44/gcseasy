@@ -9,23 +9,29 @@ const ICONS={
  pencil:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
  sigma:'<path d="M18 5H6l7 7-7 7h12"/>',
  cards:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 012 2v12"/>',
- exam:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'};
+ exam:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ swap:'<path d="M7 7h13l-4-4M17 17H4l4 4"/>'};
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function rel(){let p=location.pathname;if(p.startsWith(cfg.base))p=p.slice(cfg.base.length);p=p.replace(/^\/+|\/+$/g,"");return p}
 function href(p){return cfg.base+"/"+(p||"")}
 function shell(){
   document.body.classList.add("ss");
+  const rail=document.createElement("aside");rail.className="ssrail";rail.setAttribute("aria-label",cfg.name);
+  rail.innerHTML=`<a class="ssbrand" href="${href("")}" data-ss><span class="sq">${esc(cfg.short)}</span><span><b>${esc(cfg.name)}</b><small>${esc(cfg.tagline||"")}</small></span></a>
+   <nav>${cfg.nav.map(([p,l,ic])=>`<a href="${href(p)}" data-ss data-p="${p}">${icon(ic)}<span>${l}</span></a>`).join("")}</nav>
+   <div class="sslocal" id="sslocal"></div>
+   <div class="ssrailfoot"><button type="button" data-switch>${icon("swap")}Switch subject</button><a href="/">${icon("home")}All of GCSEasy</a></div>`;
+  document.body.prepend(rail);
   const bar=document.createElement("header");bar.className="ssbar";
-  bar.innerHTML=`<div class="in"><a class="ssname" href="${href("")}" data-ss><span class="sq">${esc(cfg.short)}</span><span><b>${esc(cfg.name)}</b><small>${esc(cfg.tagline||"")}</small></span></a>
-   <nav class="sstabs" aria-label="${esc(cfg.name)}">${cfg.nav.map(([p,l])=>`<a href="${href(p)}" data-ss data-p="${p}">${l}</a>`).join("")}</nav>
-   <nav class="sitenav" aria-label="App"><button type="button" class="ssswitch" id="ssswitch"><span class="lg">Switch subject</span><span class="sm">Subjects</span></button><button class="themebtn" type="button" data-theme-toggle><i></i></button></nav></div>`;
-  document.body.prepend(bar);
+  bar.innerHTML=`<div class="in"><a class="ssmob" href="${href("")}" data-ss><span class="sq">${esc(cfg.short)}</span><b>${esc(cfg.name)}</b></a><div class="crumb" id="sscrumb"></div>
+   <nav class="sitenav" aria-label="App"><button type="button" class="ssswitch" data-switch>Subjects</button><button class="themebtn" type="button" data-theme-toggle><i></i></button></nav></div>`;
+  rail.after(bar);
   const main=document.createElement("main");main.className="ssmain";main.id="ssmain";bar.after(main);
   const bot=document.createElement("nav");bot.className="botnav ssbot";bot.setAttribute("aria-label",cfg.name);
   bot.innerHTML=cfg.nav.filter(n=>!cfg.bottom||cfg.bottom.includes(n[0])).slice(0,5).map(([p,l,ic])=>`<a href="${href(p)}" data-ss data-p="${p}">${icon(ic)}<span>${l}</span></a>`).join("");
   document.body.appendChild(bot);
-  document.getElementById("ssswitch").onclick=openSwitch;
+  document.querySelectorAll("[data-switch]").forEach(b=>b.onclick=openSwitch);
   document.addEventListener("click",e=>{const a=e.target.closest("a[data-ss]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target==="_blank")return;
     const u=new URL(a.href,location.href);if(u.origin!==location.origin||!u.pathname.startsWith(cfg.base))return;e.preventDefault();go(u.pathname+u.search+u.hash)});
   addEventListener("popstate",()=>render(true));
@@ -35,10 +41,12 @@ function render(fromPop){
   const p=rel(),main=document.getElementById("ssmain");
   let out;try{out=cfg.route(p,new URLSearchParams(location.search))}catch(e){console.error(e);out={title:"Something went wrong",html:`<h1>Something went wrong</h1><p class="sslead">Try going back to the <a class="lnk" href="${href("")}" data-ss>${esc(cfg.name)} home page</a>.</p>`}}
   if(!out)out={title:"Page not found",html:`<h1>Page not found</h1><p class="sslead">That page doesn't exist. Go to the <a class="lnk" href="${href("")}" data-ss>${esc(cfg.name)} home page</a>.</p>`};
-  main.className="ssmain"+(out.wide?" wide":"");main.innerHTML=out.html;
+  main.className="ssmain";main.innerHTML=out.html;
   document.title=(out.title?out.title+" · ":"")+cfg.name+" · GCSEasy";
   const sec=p.split("/")[0];
-  document.querySelectorAll(".sstabs a,.ssbot a").forEach(a=>{const on=a.dataset.p===sec||(a.dataset.p===""&&sec==="");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.getElementById("sslocal").innerHTML=out.rail||"";
+  document.getElementById("sscrumb").innerHTML=out.crumb||(out.title?`<a href="${href("")}" data-ss>${esc(cfg.name)}</a> › <b>${esc(out.title)}</b>`:`<b>${esc(cfg.name)}</b>`);
+  document.querySelectorAll(".ssrail nav a,.ssbot a").forEach(a=>{const on=a.dataset.p===sec||(a.dataset.p===""&&sec==="");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(!fromPop||!location.hash)window.scrollTo(0,0);
   if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),30)}
   if(out.after)out.after(main);
