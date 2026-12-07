@@ -247,3 +247,30 @@ body.skin #p-ssidx h1,body.skin #p-sshome h1{margin-top:0}
 body.skin .papersw{margin:0}
 body.skin #papers{display:none!important}
 @media (max-width:999px){body.skin .sstgrid>.ssaside{order:-1}}
+
+/* ---- lively but calm ---- */
+body.ss{background-image:radial-gradient(color-mix(in srgb,var(--ink) 11%,transparent) 1px,transparent 1.4px);background-size:22px 22px}
+.ssrail{background:linear-gradient(170deg,color-mix(in srgb,var(--ss-deep) 88%,#fff) 0%,var(--ss-deep) 38%,color-mix(in srgb,var(--ss-deep) 82%,#000) 100%)!important}
+.ssmain h1{color:var(--ss-ink)}
+:root[data-theme="dark"] .ssmain h1{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ssmain h1{color:var(--ink)}}
+.sshero>.intro,.sshero>.sspanel:first-child{position:relative;overflow:hidden;border-radius:12px;padding:22px;background:
+  radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--ss) 22%,transparent) 0,transparent 42%),
+  radial-gradient(circle at 92% 110%,color-mix(in srgb,var(--ss) 14%,transparent) 0,transparent 38%),var(--surface);border:1px solid var(--line)}
+.ssgo{background:linear-gradient(110deg,var(--ss-deep),color-mix(in srgb,var(--ss-deep) 70%,var(--ss)))}
+.ssgo .arr{transition:transform .2s ease}
+.ssgo:hover .arr{transform:translateX(4px)}
+.ssarea>header{border-top:4px solid var(--ss)}
+.ssact a,.ssact button{position:relative;overflow:hidden}
+.ssact a::before,.ssact button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ss);opacity:.25;transition:opacity .2s}
+.ssact a:hover::before,.ssact button:hover::before{opacity:1}
+.ssact b{color:var(--ss-ink)}
+:root[data-theme="dark"] .ssact b{color:var(--ink)}
+.ssprog i{transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.ssbig{color:var(--ss-ink)}
+:root[data-theme="dark"] .ssbig{color:var(--ss)}
+.sssec h2 i{background:var(--ss)}
+.sstl a{transition:background-color .15s,padding-left .2s}
+.sstl a:hover{padding-left:20px}
+.sslocal a,.ssrail nav a{transition:background-color .15s,opacity .15s}
+.ssmob .sq,.ssbrand .sq{box-shadow:0 2px 0 rgba(0,0,0,.18)}

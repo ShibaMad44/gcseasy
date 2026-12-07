@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>GCSEasy: Free GCSE Revision, Flashcards and Exam Questions</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="shared/study.css">
 <link rel="stylesheet" href="shared/site.css">
 <link rel="stylesheet" href="shared/theme.css">
@@ -338,7 +338,7 @@ $("stats").innerHTML=[[live.length,"subjects ready"],[(window.GCSE_CARDS||[]).le
 
 /* ---- share card: a picture of today's score for group chats and stories ---- */
 async function shareCard(score,results,streakN){const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
-  const font=(w,s)=>`${w} ${s}px "Atkinson Hyperlegible","Helvetica Neue",Arial,sans-serif`;
+  const font=(w,s)=>`${w} ${s}px "Figtree","Helvetica Neue",Arial,sans-serif`;
   try{await document.fonts.load(font(700,80))}catch(e){}
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#16212E");g.addColorStop(1,"#0B121A");x.fillStyle=g;x.fillRect(0,0,W,H);
   const img=new Image();img.src="icon.svg";await new Promise(r=>{img.onload=r;img.onerror=r});try{x.drawImage(img,90,90,120,120)}catch(e){}

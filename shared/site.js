@@ -501,3 +501,7 @@ function tidy(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(tidy,0));else setTimeout(tidy,0);
 })();
+
+/* progress bars grow in once when a page section is shown */
+(function(){function grow(root){(root||document).querySelectorAll(".ssprog i:not([data-g])").forEach(i=>{const w=i.style.width;i.dataset.g=1;i.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.width=w}))})}
+new MutationObserver(()=>grow()).observe(document.documentElement,{childList:true,subtree:true});})();

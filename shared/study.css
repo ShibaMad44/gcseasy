@@ -7,9 +7,9 @@
   --bg:#F6F6F3; --surface:#FFFFFF; --ink:#1B1E24; --muted:#575D67; --line:#D9D9D3;
   --accent:#2346A0; --accent-soft:#E9EDF7; --good:#1D7346; --good-soft:#E3F1E8;
   --bad:#B3302A; --bad-soft:#F8E3E1; --warn:#8F5B00; --warn-soft:#FBEFD5;
-  --display:"Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
-  --body:"Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
-  --mono:"Atkinson Hyperlegible", Arial, sans-serif;
+  --display:"Bricolage Grotesque", "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --body:"Figtree", "Segoe UI", Arial, sans-serif;
+  --mono:"Figtree", Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#15171B; --surface:#1C1F25; --ink:#ECEAE4; --muted:#A3A49F; --line:#32353C;

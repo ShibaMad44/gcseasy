@@ -1,7 +1,7 @@
 /* GCSEasy look: a tidy revision notebook.
    Flat paper, ink-blue text links, ruled borders instead of floating shadows,
    one readable typeface, and highlighter yellow kept for the things you need to notice. */
-:root{--hl:#FFE45C; --hl-ink:#1B1E24; --display:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif; --body:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif; --mono:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif; --r-sm:6px; --r-md:8px; --r-lg:10px; --shadow:0 0 0 1px var(--line); --shadow-hover:0 0 0 1.5px var(--ink);}
+:root{--hl:#FFE45C; --hl-ink:#1B1E24; --display:"Bricolage Grotesque","Figtree","Segoe UI",Arial,sans-serif; --body:"Figtree","Segoe UI",Arial,sans-serif; --mono:"Figtree","Segoe UI",Arial,sans-serif; --r-sm:6px; --r-md:8px; --r-lg:10px; --shadow:0 0 0 1px var(--line); --shadow-hover:0 0 0 1.5px var(--ink);}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hl:#E8CC3A; --hl-ink:#15171B; --shadow:0 0 0 1px var(--line); --shadow-hover:0 0 0 1.5px var(--ink);}}
 :root[data-theme="dark"]{--hl:#E8CC3A; --hl-ink:#15171B; --shadow:0 0 0 1px var(--line); --shadow-hover:0 0 0 1.5px var(--ink);}
 
@@ -72,3 +72,16 @@ section.topic .tbody>ul>li.def>.dt{font-weight:700}
 .lsg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
 .lsg p{width:100%;margin:0;font-size:.82rem;color:var(--muted);font-weight:700}
 .lsg .lsbtn{flex:1 1 210px;width:auto!important;min-width:0;margin:0!important;padding:8px 12px!important;font-size:.9rem!important;display:flex!important;justify-content:flex-start!important;text-align:left!important;gap:8px;white-space:normal;overflow-wrap:anywhere}
+
+/* ---- Type and life: smoother text, gentle movement ---- */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:var(--body)}
+h1,h2,h3,.brand{font-family:var(--display)}
+h1{letter-spacing:-.025em}
+h2,h3{letter-spacing:-.012em}
+b,strong{font-weight:700}
+.btn,.chip,button.opt,.sstile,.ssact a,.ssact button,.sslinks a,.sspn a,.ssarea,.sspanel,.scard,.rcard,.subj,.card{transition:border-color .15s ease,box-shadow .2s ease,transform .2s ease,background-color .15s ease}
+.btn:active,.chip:active{transform:scale(.97)}
+@media (hover:hover){
+  .ssact a:hover,.ssact button:hover,.sslinks a:hover,.sspn a:hover,.scard:hover,.subj:hover{transform:translateY(-2px);box-shadow:0 10px 24px -16px color-mix(in srgb,var(--ink) 60%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
